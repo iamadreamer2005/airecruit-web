@@ -1,6 +1,6 @@
 /* ============================================================
-   AIRECRUIT ??? DESIGN SYSTEM
-   Dark ?? warm graphite neutrals ?? one violet accent ?? Geist
+   AIRECRUIT — DESIGN SYSTEM
+   Dark · warm graphite neutrals · one violet accent · Geist
    See DESIGN.md for tokens and rules.
    ============================================================ */
 
@@ -325,7 +325,7 @@ label{color:var(--text-2);font-size:.8rem;font-weight:600;margin-bottom:6px}
 .sec-nav a:hover{color:var(--text);background:var(--surface-2)}
 .sec-nav a.active{color:var(--accent);background:var(--accent-soft)}
 
-/* ---------- Problem ??? fix band ---------- */
+/* ---------- Problem → fix band ---------- */
 .band-head{text-align:center;margin:96px 0 36px}
 .band-head h2{font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.03em;line-height:1.2;margin:16px 0 0}
 .split-band{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -421,7 +421,7 @@ label{color:var(--text-2);font-size:.8rem;font-weight:600;margin-bottom:6px}
 .faq summary::after{content:"+";flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;
   background:var(--surface-2);color:var(--text-2);font-size:.95rem;font-weight:700;
   transition:transform .2s var(--ease-out),background-color .2s ease,color .2s ease}
-.faq[open] summary::after{content:"???";background:var(--accent);color:#fff;transform:rotate(0)}
+.faq[open] summary::after{content:"−";background:var(--accent);color:#fff;transform:rotate(0)}
 .faq p{padding:0 22px 20px;margin:0;color:var(--muted);font-size:.87rem;line-height:1.8}
 .faq p b{color:var(--text);font-weight:600}
 
@@ -581,7 +581,7 @@ label{color:var(--text-2);font-size:.8rem;font-weight:600;margin-bottom:6px}
 }
 .option input:checked+span{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
 .option input:checked+span b{color:var(--accent)}
-.option input:checked+span::after{content:"???";margin-left:auto;color:var(--accent);font-weight:700}
+.option input:checked+span::after{content:"✓";margin-left:auto;color:var(--accent);font-weight:700}
 
 .hr-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}
 .camera-card,.ai-interviewer-card{border:1px solid var(--line);border-radius:18px;

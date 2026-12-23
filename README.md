@@ -1,34 +1,34 @@
-# AIRecruit ??? Intelligent Job Matching & Automated Interview System
+# AIRecruit — Intelligent Job Matching & Automated Interview System
 
 A submission-ready, high-motion web application that matches candidates to jobs with AI scoring and runs a fully automated **3-level interview**:
 
-1. **Technical MCQ** ??? randomized questions with shuffled options
-2. **Semantic Technical Evaluation** ??? free-text answer scored with TF-IDF similarity + key-concept coverage
-3. **Live HR Round** ??? camera + microphone capture, audio sampling, optional AI transcription, and a local emotional-context readout (language tone + camera engagement)
+1. **Technical MCQ** — randomized questions with shuffled options
+2. **Semantic Technical Evaluation** — free-text answer scored with TF-IDF similarity + key-concept coverage
+3. **Live HR Round** — camera + microphone capture, audio sampling, optional AI transcription, and a local emotional-context readout (language tone + camera engagement)
 
 Built with Flask + SQLite + scikit-learn. No external AI service is required for core functionality; everything runs locally.
 
 ---
 
-## ??? Features
+## ✨ Features
 
 - **Candidate & Recruiter authentication** (session-based)
-- **Resume parsing** ??? upload PDF/TXT, auto-extract skills, education and experience
-- **AI job matching** ??? TF-IDF + cosine similarity ranks candidates per role
-- **Role-aware interviews** ??? aptitude ??? technical ??? HR; the aptitude round must clear **60%** to advance, and a retry restarts at Round 1:
-  - Jobs are classified **IT / Non-IT** into sub-areas (software/web, data/AI, infra, sales & marketing, ???) and each round draws from role-matched question pools
+- **Resume parsing** — upload PDF/TXT, auto-extract skills, education and experience
+- **AI job matching** — TF-IDF + cosine similarity ranks candidates per role
+- **Role-aware interviews** — aptitude → technical → HR; the aptitude round must clear **60%** to advance, and a retry restarts at Round 1:
+  - Jobs are classified **IT / Non-IT** into sub-areas (software/web, data/AI, infra, sales & marketing, …) and each round draws from role-matched question pools
   - With `OPENAI_API_KEY` set, an agentic AI drafts the aptitude + technical questions straight from the job posting and an LLM judge scores the HR answer
   - HR questions are scored with question-specific keywords
-- **Live voice round** ??? browser mic recording via `MediaRecorder`, signal-level quality sampling (RMS + silence), optional server-side transcription with OpenAI
-- **Explainable scoring** ??? transparent weights and per-question feedback
-- **Detailed report** ??? animated score ring, per-round breakdown and a question-by-question audit trail
-- **Premium UI** ??? warm graphite dark theme with a single violet accent; the landing page adds a 3D WebGL hero, scroll-driven animation (GSAP ScrollTrigger), duotone imagery and a kinetic stats ticker (no front-end build step; see `DESIGN.md`)
-- **Growth plans** ??? any failed interview round triggers targeted course recommendations (offline library by default, AI-tailored when `OPENAI_API_KEY` is set) so candidates can prepare and retake until they're placed
-- **Sample job catalog** ??? six demo openings are seeded automatically for the demo recruiter
+- **Live voice round** — browser mic recording via `MediaRecorder`, signal-level quality sampling (RMS + silence), optional server-side transcription with OpenAI
+- **Explainable scoring** — transparent weights and per-question feedback
+- **Detailed report** — animated score ring, per-round breakdown and a question-by-question audit trail
+- **Premium UI** — warm graphite dark theme with a single violet accent; the landing page adds a 3D WebGL hero, scroll-driven animation (GSAP ScrollTrigger), duotone imagery and a kinetic stats ticker (no front-end build step; see `DESIGN.md`)
+- **Growth plans** — any failed interview round triggers targeted course recommendations (offline library by default, AI-tailored when `OPENAI_API_KEY` is set) so candidates can prepare and retake until they're placed
+- **Sample job catalog** — six demo openings are seeded automatically for the demo recruiter
 
 ---
 
-## ???? Tech Stack
+## 🧱 Tech Stack
 
 | Layer      | Technology                                  |
 |------------|---------------------------------------------|
@@ -42,34 +42,34 @@ Built with Flask + SQLite + scikit-learn. No external AI service is required for
 
 ---
 
-## ???? Project Structure
+## 📁 Project Structure
 
 ```
 AIRecruit_Phase2_FINAL_VSCode/
-????????? app.py                  # Flask application (routes, DB, scoring engine)
-????????? requirements.txt        # Python dependencies
-????????? README.md
-????????? airecruit.db            # SQLite database (created automatically)
-????????? static/
-???   ????????? css/app.css         # Premium design system (dark graphite + violet)
-???   ????????? js/app.js           # Motion layer shared by product pages
-???   ????????? js/landing.js       # Landing-only Three.js hero + GSAP scroll choreography
-???   ????????? uploads/            # Resume + interview audio uploads
-????????? templates/
-    ????????? base.html           # Layout, nav, animated background, toasts
-    ????????? index.html          # Landing page (3D hero, ticker, scroll animations)
-    ????????? login.html          # Sign in
-    ????????? register.html       # Create account
-    ????????? candidate_dashboard.html
-    ????????? recruiter_dashboard.html
-    ????????? interview.html      # 3-level randomized interview + live HR round
-    ????????? report.html         # Animated scorecard + question breakdown
-    ????????? 404.html            # Styled not-found page
+├── app.py                  # Flask application (routes, DB, scoring engine)
+├── requirements.txt        # Python dependencies
+├── README.md
+├── airecruit.db            # SQLite database (created automatically)
+├── static/
+│   ├── css/app.css         # Premium design system (dark graphite + violet)
+│   ├── js/app.js           # Motion layer shared by product pages
+│   ├── js/landing.js       # Landing-only Three.js hero + GSAP scroll choreography
+│   └── uploads/            # Resume + interview audio uploads
+└── templates/
+    ├── base.html           # Layout, nav, animated background, toasts
+    ├── index.html          # Landing page (3D hero, ticker, scroll animations)
+    ├── login.html          # Sign in
+    ├── register.html       # Create account
+    ├── candidate_dashboard.html
+    ├── recruiter_dashboard.html
+    ├── interview.html      # 3-level randomized interview + live HR round
+    ├── report.html         # Animated scorecard + question breakdown
+    └── 404.html            # Styled not-found page
 ```
 
 ---
 
-## ???? Quick Start (Windows)
+## 🚀 Quick Start (Windows)
 
 Open a terminal in the project folder:
 
@@ -91,7 +91,7 @@ python app.py
 
 Open **http://127.0.0.1:5000** in your browser.
 
-## ???? Quick Start (macOS / Linux)
+## 🚀 Quick Start (macOS / Linux)
 
 ```bash
 python3 -m venv .venv
@@ -104,7 +104,7 @@ python app.py
 
 ---
 
-## ???? Demo Accounts
+## 🔑 Demo Accounts
 
 | Role      | Email                     | Password |
 |-----------|---------------------------|----------|
@@ -114,38 +114,38 @@ For a candidate, register a new account from the **Get Started** button.
 
 ---
 
-## ???? How to Use the App
+## 🧭 How to Use the App
 
 ### Candidate flow
-1. Register ??? the dashboard opens.
-2. Fill in your **profile** (skills, education, experience) and/or **upload a resume** (PDF/TXT) ??? the AI extracts fields automatically.
+1. Register → the dashboard opens.
+2. Fill in your **profile** (skills, education, experience) and/or **upload a resume** (PDF/TXT) — the AI extracts fields automatically.
 3. **Apply** to a job to get an AI match score, then **Take Interview**.
 4. Complete the 3 levels, review your animated **report**, and check the question-by-question breakdown.
 
 ### Recruiter flow
 1. Log in as the demo recruiter (or register a recruiter account).
 2. **Post a job** with title, company, skills and description.
-3. Watch the **ranked applicants table** ??? candidates are ordered by AI match score, with medals for the top 3.
+3. Watch the **ranked applicants table** — candidates are ordered by AI match score, with medals for the top 3.
 4. Candidates who finish interviews get a final score that is the **average of the three rounds**, with the HR round blending 65% answer content + 10% audio quality + 25% emotional context.
 
 ---
 
-## ??????? How the Interview Engine Works
+## 🎙️ How the Interview Engine Works
 
 Every attempt is **randomized** so no two interviews are identical:
 
-- **Level 1 ??? MCQ:** 5 questions are randomly drawn from a bank of 15; the four options are shuffled per question.
-- **Level 2 ??? Technical:** one question is randomly drawn from a bank of 10. Your text answer is scored by:
+- **Level 1 — MCQ:** 5 questions are randomly drawn from a bank of 15; the four options are shuffled per question.
+- **Level 2 — Technical:** one question is randomly drawn from a bank of 10. Your text answer is scored by:
   - **60%** TF-IDF cosine similarity against the question's model answer
   - **40%** coverage of the key concepts extracted from that model answer
   - Short one-line answers are capped so they cannot score highly.
-- **Level 3 ??? HR:** one question is randomly drawn from a bank of 10, each with its own topic keywords. Your answer is scored on **relevance** (question-specific + behavioral keywords), **structure** (STAR-style evidence + length) and **communication** (sentiment + fluency). The final HR score blends **65% answer content + 10% audio-signal quality + 25% emotional context** ??? an explainable readout of language tone (VADER sentiment + confidence cues) and camera engagement (face presence + expressiveness, sampled locally via the browser's `FaceDetector`).
+- **Level 3 — HR:** one question is randomly drawn from a bank of 10, each with its own topic keywords. Your answer is scored on **relevance** (question-specific + behavioral keywords), **structure** (STAR-style evidence + length) and **communication** (sentiment + fluency). The final HR score blends **65% answer content + 10% audio-signal quality + 25% emotional context** — an explainable readout of language tone (VADER sentiment + confidence cues) and camera engagement (face presence + expressiveness, sampled locally via the browser's `FaceDetector`).
 
-The exact questions you were asked are recorded (with your answers and per-question scores) in the `interview_questions` table and shown on the report ??? a full audit trail.
+The exact questions you were asked are recorded (with your answers and per-question scores) in the `interview_questions` table and shown on the report — a full audit trail.
 
 ### Voice recording & optional transcription
 - The browser records your microphone with `MediaRecorder` while you speak (no SpeechRecognition dependency).
-- The recording is **sampled** with the Web Audio API (RMS energy + silence coverage) and uploaded to `/api/audio-upload` ??? this yields the audio-quality portion of the HR score.
+- The recording is **sampled** with the Web Audio API (RMS energy + silence coverage) and uploaded to `/api/audio-upload` — this yields the audio-quality portion of the HR score.
 - **Automatic transcription (optional):** set an `OPENAI_API_KEY` and the recorded answer is transcribed via the OpenAI transcription API:
 
 ```powershell
@@ -153,13 +153,13 @@ $env:OPENAI_API_KEY = "your-api-key"
 python app.py
 ```
 
-- Without a key, the recorded audio is still kept and you can simply **type your answer** in the box that appears ??? the interview remains fully usable.
+- Without a key, the recorded audio is still kept and you can simply **type your answer** in the box that appears — the interview remains fully usable.
 
-> ?????? **Camera/microphone access requires a secure context.** `http://127.0.0.1` works locally. For public deployment, serve over **HTTPS** or the browser will block `getUserMedia`.
+> ⚠️ **Camera/microphone access requires a secure context.** `http://127.0.0.1` works locally. For public deployment, serve over **HTTPS** or the browser will block `getUserMedia`.
 
 ---
 
-## ?????? Configuration
+## ⚙️ Configuration
 
 Edit the top of `app.py`:
 
@@ -168,13 +168,13 @@ Edit the top of `app.py`:
 | `MCQ_PER_INTERVIEW` | `5`     | Number of random MCQ questions per attempt |
 | `DB`                | `airecruit.db` | SQLite database filename      |
 | `MAX_CONTENT_LENGTH`| 12 MB   | Upload size limit (resumes + audio) |
-| `OPENAI_API_KEY` (env)| ???    | Enables automatic speech transcription |
+| `OPENAI_API_KEY` (env)| —    | Enables automatic speech transcription |
 
-Gating: the aptitude round must score **??? 60%** to advance ??? fail it and the attempt ends with a growth plan. The technical round always advances to HR, and the attempt passes when the HR round scores **??? 60%**. **Final = average of the three rounds** ?? **HR = 65% content + 10% audio + 25% emotional context**.
+Gating: the aptitude round must score **≥ 60%** to advance — fail it and the attempt ends with a growth plan. The technical round always advances to HR, and the attempt passes when the HR round scores **≥ 60%**. **Final = average of the three rounds** · **HR = 65% content + 10% audio + 25% emotional context**.
 
 ---
 
-## ???? Production Deployment
+## 🚀 Production Deployment
 
 ### Prerequisites
 - Python 3.11+
@@ -301,31 +301,31 @@ sudo systemctl status airecruit
 
 ---
 
-## ???? Troubleshooting
+## 🐛 Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
 | `pip` not found / command not recognized | Use `py -m pip install -r requirements.txt` |
 | Port 5000 already in use | Run `python app.py` in a different terminal, or change the port in the `if __name__ == "__main__"` block (`app.run(debug=True, port=5001)`) |
-| Camera or mic doesn't start | You're on HTTP (not localhost) ??? use HTTPS in production; check browser site permissions; grant access in the address-bar padlock menu |
-| "Audio recording is not supported" | Older browser ??? update Chrome/Edge/Firefox; the page falls back to a typed answer |
-| Transcript stays empty | No `OPENAI_API_KEY` set ??? expected; type your answer in the revealed box instead |
+| Camera or mic doesn't start | You're on HTTP (not localhost) — use HTTPS in production; check browser site permissions; grant access in the address-bar padlock menu |
+| "Audio recording is not supported" | Older browser — update Chrome/Edge/Firefox; the page falls back to a typed answer |
+| Transcript stays empty | No `OPENAI_API_KEY` set — expected; type your answer in the revealed box instead |
 | Question banks empty | Delete `airecruit.db` and restart once to reseed, or the app refuses to start the interview |
-| `ModuleNotFoundError: openai` | `pip install openai` (included in `requirements.txt`) ??? only needed for transcription |
-| MySQL-style SQL errors | This project uses SQLite only ??? no separate DB server required |
+| `ModuleNotFoundError: openai` | `pip install openai` (included in `requirements.txt`) — only needed for transcription |
+| MySQL-style SQL errors | This project uses SQLite only — no separate DB server required |
 
 ---
 
-## ???? Privacy Notes
+## 🔒 Privacy Notes
 
 - All data stays in the local `airecruit.db`; no account data leaves your machine.
 - Audio is stored under `static/uploads/interviews/` for replay/transcription. For production, move recordings to private object storage with authenticated access.
-- The evaluator measures **explainable signals only**: language tone (sentiment + confidence cues from the answer text) and camera engagement (face presence + expressiveness, sampled locally in the browser). It deliberately does **not** classify personality, honesty, identity or emotional *state* ??? every component of the emotional-context score is reported on the scorecard so the basis for the number is always visible.
+- The evaluator measures **explainable signals only**: language tone (sentiment + confidence cues from the answer text) and camera engagement (face presence + expressiveness, sampled locally in the browser). It deliberately does **not** classify personality, honesty, identity or emotional *state* — every component of the emotional-context score is reported on the scorecard so the basis for the number is always visible.
 - If you choose to set `OPENAI_API_KEY`, recorded answers are sent to OpenAI for transcription only.
 
 ---
 
-## ???? Roadmap Ideas
+## 📌 Roadmap Ideas
 
 - More question banks (roles/difficulty levels) and adaptive difficulty
 - Candidate comparison view for recruiters with export to CSV/PDF

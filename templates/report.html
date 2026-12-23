@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% block content %}
 <div class="report-hero reveal">
 <span class="eyebrow">ASSESSMENT REPORT</span>
-<h1>{{job.title}} <span class="gradient-text">?? {{job.company}}</span></h1>
-{% if qualified %}<div class="verdict qualified"><span class="pulse-dot"></span>QUALIFIED ??? ALL ROUNDS CLEARED</div>
-{% else %}<div class="verdict not-qualified"><span class="pulse-dot"></span>NOT QUALIFIED ??? KEEP PREPARING</div>{% endif %}
+<h1>{{job.title}} <span class="gradient-text">· {{job.company}}</span></h1>
+{% if qualified %}<div class="verdict qualified"><span class="pulse-dot"></span>QUALIFIED — ALL ROUNDS CLEARED</div>
+{% else %}<div class="verdict not-qualified"><span class="pulse-dot"></span>NOT QUALIFIED — KEEP PREPARING</div>{% endif %}
 </div>
 
 <div class="report-main">
@@ -16,28 +16,28 @@
 <div class="ring-center"><b data-count="{{ final|round(1) }}" data-decimals="1">0</b><span>% FINAL SCORE</span></div>
 </div>
 <p class="muted small-muted mt-4 mb-0" style="font-size:.72rem">Average of the three rounds.<br>Each round requires {{ pass_mark }}% to advance.</p>
-<a href="/candidate" class="ghost-btn mt-4" style="width:100%">??? Back to Dashboard</a>
+<a href="/candidate" class="ghost-btn mt-4" style="width:100%">← Back to Dashboard</a>
 </div>
 
 <div class="glass-card breakdown-card reveal" style="transition-delay:.14s">
 <div class="round-label">ROUND BY ROUND <span>GATED PERFORMANCE</span></div>
 
 <div class="breakdown-item">
-<div class="b-head"><span>Round 1 ??? Aptitude</span>
+<div class="b-head"><span>Round 1 — Aptitude</span>
 {% if not attempted_aptitude %}<span class="chip">NOT REACHED</span>{% elif passed_aptitude %}<span class="chip green">CLEARED</span>{% else %}<span class="chip red">BELOW {{ pass_mark }}%</span>{% endif %}
 <b data-count="{{ aptitude|round(1) }}" data-decimals="1">0</b><span>%</span></div>
 <div class="progress-track"><div class="progress-fill" data-fill="{{ aptitude|round(1) }}"></div></div>
 </div>
 
 <div class="breakdown-item">
-<div class="b-head"><span>Round 2 ??? Technical</span>
+<div class="b-head"><span>Round 2 — Technical</span>
 {% if not attempted_technical %}<span class="chip">NOT REACHED</span>{% elif passed_technical %}<span class="chip green">CLEARED</span>{% else %}<span class="chip red">BELOW {{ pass_mark }}%</span>{% endif %}
 <b data-count="{{ technical|round(1) }}" data-decimals="1">0</b><span>%</span></div>
 <div class="progress-track"><div class="progress-fill" data-fill="{{ technical|round(1) }}"></div></div>
 </div>
 
 <div class="breakdown-item">
-<div class="b-head"><span>Round 3 ??? HR</span>
+<div class="b-head"><span>Round 3 — HR</span>
 {% if not attempted_hr %}<span class="chip">NOT REACHED</span>{% elif passed_hr %}<span class="chip green">CLEARED</span>{% else %}<span class="chip red">BELOW {{ pass_mark }}%</span>{% endif %}
 <b data-count="{{ hr|round(1) }}" data-decimals="1">0</b><span>%</span></div>
 <div class="progress-track"><div class="progress-fill" data-fill="{{ hr|round(1) }}"></div></div>
@@ -53,10 +53,10 @@
 {% if emotion_tone %}<span class="chip violet">{{ emotion_tone|title }}</span>{% else %}<span class="chip">NOT ANALYZED</span>{% endif %}
 <b data-count="{{ emotion_score|round(1) }}" data-decimals="1">0</b><span>%</span></div>
 <div class="progress-track"><div class="progress-fill" data-fill="{{ emotion_score|round(1) }}" style="background:var(--accent)"></div></div>
-{% if emotion_tone %}<p class="small-muted" style="margin:8px 0 0">Tone: {{ emotion_tone|title }}{% if camera_used %} ?? Camera: face detected {{ (facial_presence*100)|round(0)|int }}% of samples, expressiveness {{ (facial_expressiveness*100)|round(0)|int }}%{% else %} ?? camera analysis unavailable, tone derived from the answer text{% endif %} ??? measured locally, never personality or honesty.</p>{% endif %}
+{% if emotion_tone %}<p class="small-muted" style="margin:8px 0 0">Tone: {{ emotion_tone|title }}{% if camera_used %} · Camera: face detected {{ (facial_presence*100)|round(0)|int }}% of samples, expressiveness {{ (facial_expressiveness*100)|round(0)|int }}%{% else %} · camera analysis unavailable, tone derived from the answer text{% endif %} — measured locally, never personality or honesty.</p>{% endif %}
 </div>
 
-<p class="formula-note">Advance rule: the aptitude round needs at least {{ pass_mark }}%; the technical round always advances to HR, and the attempt passes when the HR round scores {{ pass_mark }}% or more. The HR score blends 65% answer-content evaluation, 10% audio-signal quality (audibility and speech coverage) and 25% emotional context (language tone + camera engagement). All signals are local and explainable ??? no personality or honesty classification.</p>
+<p class="formula-note">Advance rule: the aptitude round needs at least {{ pass_mark }}%; the technical round always advances to HR, and the attempt passes when the HR round scores {{ pass_mark }}% or more. The HR score blends 65% answer-content evaluation, 10% audio-signal quality (audibility and speech coverage) and 25% emotional context (language tone + camera engagement). All signals are local and explainable — no personality or honesty classification.</p>
 </div>
 </div>
 
@@ -78,7 +78,7 @@
 <div class="glass-card panel mt-4 reveal">
 <div class="round-label">GROWTH PLAN <span>COURSES TO NAIL YOUR NEXT ATTEMPT</span></div>
 {% if ai_guidance %}<div class="ai-coach">{{ ai_guidance }}</div>
-{% else %}<p class="small-muted" style="line-height:1.7">A failed round is a signal, not a verdict. Sharpen the weak areas below, then retake the interview ??? questions are role-aware and randomized, so your next score reflects real improvement.</p>{% endif %}
+{% else %}<p class="small-muted" style="line-height:1.7">A failed round is a signal, not a verdict. Sharpen the weak areas below, then retake the interview — questions are role-aware and randomized, so your next score reflects real improvement.</p>{% endif %}
 <div class="course-grid">
 {% for c in recommendations %}
 <a class="course-card" href="{{ c.url }}" target="_blank" rel="noopener">
@@ -86,12 +86,12 @@
 <b>{{ c.title }}</b>
 <small>{{ c.provider }}</small>
 <span class="course-why">{{ c.reason }}</span>
-<span class="course-cta">Open course ???</span>
+<span class="course-cta">Open course ↗</span>
 </a>
 {% endfor %}
 </div>
 <div class="growth-cta">
-<a class="primary-btn magnetic" href="/interview/{{ job.id }}">Retake the interview from Round 1 <span>???</span></a>
+<a class="primary-btn magnetic" href="/interview/{{ job.id }}">Retake the interview from Round 1 <span>→</span></a>
 </div>
 </div>
 {% endif %}

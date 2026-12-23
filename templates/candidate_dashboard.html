@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
 <div class="page-head reveal">
-<div><h1>Candidate Dashboard</h1><p>Welcome back, {{current_user}} ??? here's your hiring status.</p></div>
+<div><h1>Candidate Dashboard</h1><p>Welcome back, {{current_user}} — here's your hiring status.</p></div>
 <span class="chip violet pulse">CANDIDATE</span>
 </div>
 
@@ -18,7 +18,7 @@
 <div class="col-md-4">
 <div class="glass-card stat-card hover-glow reveal" style="transition-delay:.16s">
 <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
-<div><div class="stat-value">{% if candidate.resume %}<span class="gradient-text" style="font-size:1.1rem">Parsed</span>{% else %}<span style="font-size:1.1rem">???</span>{% endif %}</div><div class="stat-label">Resume Status</div></div>
+<div><div class="stat-value">{% if candidate.resume %}<span class="gradient-text" style="font-size:1.1rem">Parsed</span>{% else %}<span style="font-size:1.1rem">—</span>{% endif %}</div><div class="stat-label">Resume Status</div></div>
 </div></div>
 </div>
 
@@ -37,13 +37,13 @@
 
 <div class="glass-card panel reveal" style="transition-delay:.08s">
 <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Resume Parser</div>
-<p class="small-muted" style="margin-bottom:16px">Upload a PDF or TXT ??? the AI extracts your skills, education and experience.</p>
+<p class="small-muted" style="margin-bottom:16px">Upload a PDF or TXT — the AI extracts your skills, education and experience.</p>
 <form method="post" action="/resume" enctype="multipart/form-data">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <label class="dropzone" for="resumeInput">
 <span class="dropzone-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg></span>
 <b>{% if candidate.resume %}Replace {{ candidate.resume }}{% else %}Click to choose your resume{% endif %}</b>
-<span>PDF or TXT ?? parsed instantly</span>
+<span>PDF or TXT · parsed instantly</span>
 </label>
 <input id="resumeInput" class="form-control mt-3" type="file" name="resume" accept=".pdf,.txt" required>
 <button class="primary-btn w-100 mt-3" type="submit">Upload & Parse</button>
@@ -65,7 +65,7 @@
 <div class="job-skills">{% for s in job.skills.split(',') %}<span class="chip violet">{{ s.strip() }}</span>{% endfor %}</div>
 <div class="job-actions">
 <a class="primary-btn" href="/apply/{{job.id}}">Apply & Calculate Match</a>
-<a class="ghost-btn" href="/interview/{{job.id}}">Take Interview <span>???</span></a>
+<a class="ghost-btn" href="/interview/{{job.id}}">Take Interview <span>→</span></a>
 </div>
 </div>
 {% else %}<p class="muted">No jobs available right now. Check back soon.</p>{% endfor %}
@@ -85,7 +85,7 @@
 <td><a class="ghost-btn" style="padding:8px 13px;font-size:.76rem" href="/report/{{a.job_id}}">View Report</a></td>
 </tr>
 {% else %}
-<tr><td colspan="3" class="muted">No applications yet ??? apply to a job above.</td></tr>
+<tr><td colspan="3" class="muted">No applications yet — apply to a job above.</td></tr>
 {% endfor %}
 </tbody>
 </table>

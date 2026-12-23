@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: Emil Kowalski's craft-focused design engineering philosophy ??? animation decisions, component polish, and the invisible details that make interfaces feel right. Use when building or reviewing UI, especially motion and micro-interactions.
+description: Emil Kowalski's craft-focused design engineering philosophy — animation decisions, component polish, and the invisible details that make interfaces feel right. Use when building or reviewing UI, especially motion and micro-interactions.
 ---
 
 # Design Engineering
@@ -35,13 +35,13 @@ When reviewing UI code, you MUST use a markdown table with Before/After columns.
 | `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing in the real world appears from nothing |
 | `ease-in` on dropdown | `ease-out` with custom curve | `ease-in` feels sluggish; `ease-out` gives instant feedback |
 | No `:active` state on button | `transform: scale(0.97)` on `:active` | Buttons must feel responsive to press |
-| `transform-origin: center` on popover | `transform-origin: var(--transform-origin)` | Popovers should scale from their trigger (not modals ??? modals stay centered) |
+| `transform-origin: center` on popover | `transform-origin: var(--transform-origin)` | Popovers should scale from their trigger (not modals — modals stay centered) |
 
 Wrong format (never do this):
 ```
 Before: transition: all 300ms
 After: transition: transform 200ms ease-out
-????????????????????????????????????????????????????????????????????????????????????
+────────────────────────────
 Before: scale(0)
 After: scale(0.95)
 ```
@@ -74,15 +74,15 @@ If the purpose is just "it looks cool" and the user will see it often, don't ani
 
 ### 3. What easing should it use?
 Is the element entering or exiting?
-Yes ??? ease-out (starts fast, feels responsive)
-No ???
+Yes → ease-out (starts fast, feels responsive)
+No →
 Is it moving/morphing on screen?
-Yes ??? ease-in-out (natural acceleration/deceleration)
+Yes → ease-in-out (natural acceleration/deceleration)
 Is it a hover/color change?
-Yes ??? ease
+Yes → ease
 Is it constant motion (marquee, progress bar)?
-Yes ??? linear
-Default ??? ease-out
+Yes → linear
+Default → ease-out
 
 **Critical: use custom easing curves.** The built-in CSS easings are too weak. They lack the punch that makes animations feel intentional.
 ```css
@@ -93,7 +93,7 @@ Default ??? ease-out
 /* iOS-like drawer curve (from Ionic Framework) */
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 ```
-**Never use ease-in for UI animations.** It starts slow, which makes the interface feel sluggish and unresponsive. A dropdown with `ease-in` at 300ms _feels_ slower than `ease-out` at the same 300ms, because ease-in delays the initial movement ??? the exact moment the user is watching most closely.
+**Never use ease-in for UI animations.** It starts slow, which makes the interface feel sluggish and unresponsive. A dropdown with `ease-in` at 300ms _feels_ slower than `ease-out` at the same 300ms, because ease-in delays the initial movement — the exact moment the user is watching most closely.
 **Easing curve resources:** Don't create curves from scratch. Use [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/) to find stronger custom variants of standard easings.
 
 ### 4. How fast should it be?
@@ -108,14 +108,14 @@ Default ??? ease-out
 **Rule: UI animations should stay under 300ms.** A 180ms dropdown feels more responsive than a 400ms one. A faster-spinning spinner makes the app feel like it loads faster, even when the load time is identical.
 
 ### Perceived performance
-Speed in animation is not just about feeling snappy ??? it directly affects how users perceive your app's performance:
+Speed in animation is not just about feeling snappy — it directly affects how users perceive your app's performance:
 - A **fast-spinning spinner** makes loading feel faster (same load time, different perception)
 - A **180ms select** animation feels more responsive than a **400ms** one
 - **Instant tooltips** after the first one is open (skip delay + skip animation) make the whole toolbar feel faster
 The perception of speed matters as much as actual speed. Easing amplifies this: `ease-out` at 200ms _feels_ faster than `ease-in` at 200ms because the user sees immediate movement.
 
 ## Spring Animations
-Springs feel more natural than duration-based animations because they simulate real physics. They don't have fixed durations ??? they settle based on physical parameters.
+Springs feel more natural than duration-based animations because they simulate real physics. They don't have fixed durations — they settle based on physical parameters.
 
 ### When to use springs
 - Drag interactions with momentum
@@ -135,10 +135,10 @@ const springRotation = useSpring(mouseX * 0.1, {
   damping: 10,
 });
 ```
-This works because the animation is **decorative** ??? it doesn't serve a function. If this were a functional graph in a banking app, no animation would be better. Know when decoration helps and when it hinders.
+This works because the animation is **decorative** — it doesn't serve a function. If this were a functional graph in a banking app, no animation would be better. Know when decoration helps and when it hinders.
 
 ### Spring configuration
-**Apple's approach (recommended ??? easier to reason about):**
+**Apple's approach (recommended — easier to reason about):**
 ```js
 { type: "spring", duration: 0.5, bounce: 0.2 }
 ```
@@ -149,7 +149,7 @@ This works because the animation is **decorative** ??? it doesn't serve a functi
 Keep bounce subtle (0.1-0.3) when used. Avoid bounce in most UI contexts. Use it for drag-to-dismiss and playful interactions.
 
 ### Interruptibility advantage
-Springs maintain velocity when interrupted ??? CSS animations and keyframes restart from zero. This makes springs ideal for gestures users might change mid-motion. When you click an expanded item and quickly press Escape, a spring-based animation smoothly reverses from its current position.
+Springs maintain velocity when interrupted — CSS animations and keyframes restart from zero. This makes springs ideal for gestures users might change mid-motion. When you click an expanded item and quickly press Escape, a spring-based animation smoothly reverses from its current position.
 
 ## Component Building Principles
 
@@ -180,7 +180,7 @@ Nothing in the real world disappears and reappears completely. Elements animatin
 ```
 
 ### Make popovers origin-aware
-Popovers should scale in from their trigger, not from center. The default `transform-origin: center` is wrong for almost every popover. **Exception: modals.** Modals should keep `transform-origin: center` because they are not anchored to a specific trigger ??? they appear centered in the viewport.
+Popovers should scale in from their trigger, not from center. The default `transform-origin: center` is wrong for almost every popover. **Exception: modals.** Modals should keep `transform-origin: center` because they are not anchored to a specific trigger — they appear centered in the viewport.
 ```css
 /* Base UI */
 .popover {
@@ -223,7 +223,7 @@ CSS transitions can be interrupted and retargeted mid-animation. Keyframes resta
 
 ### Use blur to mask imperfect transitions
 When a crossfade between two states feels off despite trying different easings and durations, add subtle `filter: blur(2px)` during the transition.
-**Why blur works:** Without blur, you see two distinct objects during a crossfade ??? the old state and the new state overlapping. This looks unnatural. Blur bridges the visual gap by blending the two states together, tricking the eye into perceiving a single smooth transformation instead of two objects swapping.
+**Why blur works:** Without blur, you see two distinct objects during a crossfade — the old state and the new state overlapping. This looks unnatural. Blur bridges the visual gap by blending the two states together, tricking the eye into perceiving a single smooth transformation instead of two objects swapping.
 Keep blur under 20px. Heavy blur is expensive, especially in Safari.
 
 ### Animate enter states with @starting-style
@@ -311,7 +311,7 @@ Touch devices trigger hover on tap, causing false positives. Gate hover animatio
 6. **Build a great documentation site.** Let people touch the product, play with it, and understand it before they use it.
 
 ### Cohesion matters
-The animation style must match the component design, the page design, the name ??? everything in harmony. When choosing animation values, consider the personality of the component. A playful component can be bouncier. A professional dashboard should be crisp and fast. Match the motion to the mood.
+The animation style must match the component design, the page design, the name — everything in harmony. When choosing animation values, consider the personality of the component. A playful component can be bouncier. A professional dashboard should be crisp and fast. Match the motion to the mood.
 
 ### Asymmetric enter/exit timing
 Pressing should be slow when it needs to be deliberate (hold-to-delete: 2s linear), but release should always be snappy (200ms ease-out). Slow where the user is deciding, fast where the system is responding.
@@ -330,7 +330,7 @@ When multiple elements enter together, stagger their appearance. Each element an
   to { opacity: 1; transform: translateY(0); }
 }
 ```
-Keep stagger delays short (30-80ms between items). Long delays make the interface feel slow. Stagger is decorative ??? never block interaction while stagger animations are playing.
+Keep stagger delays short (30-80ms between items). Long delays make the interface feel slow. Stagger is decorative — never block interaction while stagger animations are playing.
 
 ## Debugging Animations
 - **Slow motion testing:** Play animations at reduced speed (increase duration 2-5x, or use DevTools animation inspector). Look for: colors transitioning smoothly vs two distinct states overlapping; easing feeling right; transform-origin correct; multiple animated properties in sync.

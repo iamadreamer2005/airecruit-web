@@ -1,7 +1,7 @@
 /* ============================================================
-   AIRECRUIT ??? HIGH MOTION LAYER
-   cursor glow ?? aurora parallax ?? particles ?? scroll reveals
-   counters ?? rings ?? magnetic buttons ?? tilt ?? toasts ?? confetti
+   AIRECRUIT — HIGH MOTION LAYER
+   cursor glow · aurora parallax · particles · scroll reveals
+   counters · rings · magnetic buttons · tilt · toasts · confetti
    ============================================================ */
 (function () {
   "use strict";
@@ -71,7 +71,7 @@
     })();
   }
 
-  /* ---------- 4. Reveal ?? counters ?? bars ?? rings ---------- */
+  /* ---------- 4. Reveal · counters · bars · rings ---------- */
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
   function animateCount(el) {

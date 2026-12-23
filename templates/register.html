@@ -5,9 +5,9 @@
 <h2>Build your<br><span class="gradient-text">AI hiring pipeline</span></h2>
 <p>Create a candidate or recruiter account and experience the full intelligent hiring loop.</p>
 <ul class="auth-features">
-<li><span>???</span>Candidates: get ranked against matching roles</li>
-<li><span>???</span>Recruiters: post jobs & see AI-ranked applicants</li>
-<li><span>???</span>Free, local and private by design</li>
+<li><span>✓</span>Candidates: get ranked against matching roles</li>
+<li><span>✓</span>Recruiters: post jobs & see AI-ranked applicants</li>
+<li><span>✓</span>Free, local and private by design</li>
 </ul>
 </div>
 <div class="auth-form">
@@ -54,13 +54,13 @@
 <div class="form-group mb-4">
 <label for="role" class="form-label">I am a</label>
 <select class="form-select" id="role" name="role">
-<option value="candidate">Candidate ??? I'm looking for a job</option>
-<option value="recruiter">Recruiter ??? I'm hiring talent</option>
+<option value="candidate">Candidate — I'm looking for a job</option>
+<option value="recruiter">Recruiter — I'm hiring talent</option>
 </select>
 <div class="form-error" id="roleError"></div>
 </div>
 
-<button class="primary-btn w-100 magnetic" type="submit">Create Account <span>???</span></button>
+<button class="primary-btn w-100 magnetic" type="submit">Create Account <span>→</span></button>
 </form>
 <p class="auth-alt">Already have an account? <a href="/login">Sign in</a></p>
 </div>
@@ -91,11 +91,11 @@ const score = calculateStrength(pwd);
 strengthFill.style.width = score + '%';
 if(score < 30){
 strengthFill.style.background = 'var(--red)';
-strengthText.textContent = 'Weak ??? add length, uppercase, numbers, symbols';
+strengthText.textContent = 'Weak — add length, uppercase, numbers, symbols';
 strengthText.style.color = 'var(--red)';
 }else if(score < 60){
 strengthFill.style.background = 'var(--amber)';
-strengthText.textContent = 'Fair ??? could be stronger';
+strengthText.textContent = 'Fair — could be stronger';
 strengthText.style.color = 'var(--amber)';
 }else if(score < 85){
 strengthFill.style.background = 'var(--green)';

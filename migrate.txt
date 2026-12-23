@@ -1,11 +1,11 @@
-# AIRecruit ??? Complete Project Handoff / Migration Document
+# AIRecruit — Complete Project Handoff / Migration Document
 
 Purpose: give any new AI (or engineer) everything needed to continue this project without
 prior context. Read this file fully before touching code, then read `DESIGN.md` and the
 skills in `.agents/skills/` before any UI work, and run the app before changing behavior.
 
 Last updated: after the emotional-context feature was added. Sections marked [RECENT]
-reflect changes made in this session ??? do not "fix" them back.
+reflect changes made in this session — do not "fix" them back.
 
 ---
 
@@ -15,13 +15,13 @@ AIRecruit is a demo Flask web app for AI-assisted hiring:
 
 - Candidates register, build a profile (typed or resume-parsed), and apply to jobs.
 - Each application gets an **AI match score** (TF-IDF + cosine similarity).
-- Candidates can take a **3-round interview per job**: Aptitude (MCQ) ??? Technical
-  (free-text) ??? HR (spoken/typed answer with camera + mic).
+- Candidates can take a **3-round interview per job**: Aptitude (MCQ) → Technical
+  (free-text) → HR (spoken/typed answer with camera + mic).
 - Interview rounds are role-aware: jobs are classified IT / Non-IT and into sub-areas,
   and each round draws from matching question pools. With `OPENAI_API_KEY` set, an
   LLM drafts aptitude + technical questions and judges the HR answer.
 - After finishing, the candidate sees an animated **report** with per-question audit
-  trail, and ??? if they didn't pass ??? a **growth plan** of recommended courses.
+  trail, and — if they didn't pass — a **growth plan** of recommended courses.
 - Recruiters post jobs and see applicants ranked by AI match, plus each applicant's
   latest interview "emotional context".
 
@@ -37,8 +37,8 @@ Everything runs locally with no required external service. OpenAI is optional.
 | Web framework | Flask (installed 3.1.3) + Werkzeug 3.1.8 |
 | Database | SQLite (`airecruit.db`, auto-created/seeded at startup) |
 | NLP | scikit-learn 1.9.0 (TfidfVectorizer, cosine_similarity), vaderSentiment 3.3.2 |
-| PDF parsing | PyMuPDF (`fitz`, installed 1.28.2; optional ??? code guards ImportError) |
-| OpenAI SDK | `openai` 3.7.0 installed (see ??12 gotcha ??? requirements.txt is unpinned) |
+| PDF parsing | PyMuPDF (`fitz`, installed 1.28.2; optional — code guards ImportError) |
+| OpenAI SDK | `openai` 3.7.0 installed (see §12 gotcha — requirements.txt is unpinned) |
 | Frontend | Jinja2 templates, Bootstrap 5.3.3 (CDN), custom CSS/JS, no build step |
 | Browser APIs | getUserMedia, MediaRecorder, Web Audio API, FaceDetector (Chromium) |
 
@@ -50,7 +50,7 @@ Everything runs locally with no required external service. OpenAI is optional.
 py -m venv .venv                 # already exists in this repo
 .venv\Scripts\Activate.ps1       # or .venv\Scripts\activate.bat
 pip install -r requirements.txt
-python app.py                    # MUST be `python app.py` ??? init_db() only runs here
+python app.py                    # MUST be `python app.py` — init_db() only runs here
 ```
 Open http://127.0.0.1:5000 (port 5000, debug mode). `flask run` will NOT initialize
 the database (init_db() is called only inside `if __name__ == "__main__"`).
@@ -67,35 +67,35 @@ judging, speech transcription (`gpt-4o-mini-transcribe`), and AI-tailored growth
 
 ```
 project root (D:\project\nisha&aish\AIRecruit_Phase2_FINAL_VSCode)
-????????? app.py                     # ENTIRE backend: config, DB, scoring, all routes (~1330 lines)
-????????? README.md                  # user-facing docs (some copy is stale ??? see ??12)
-????????? requirements.txt           # Python deps (unpinned)
-????????? requirements.zip           # legacy zip, unknown contents, likely an old requirements archive ??? not used by anything
-????????? sample_resume.txt          # sample resume used to test the resume parser
-????????? today.c                    # EMPTY file, junk ??? safe to delete
-????????? airecruit.db               # SQLite DB, auto-created, gitignored
-????????? DESIGN.md                  # [NEW] design-system context (tokens, type, motion, bans)????????? migrate.txt                  # this file
-????????? tests/test_scoring.py        # unit tests for scoring functions (unittest, no DB)
-????????? .gitignore                 # .venv/, __pycache__, *.pyc, airecruit.db, static/uploads/*
-????????? .vscode/settings.json      # [NEW] pins Python interpreter to .venv so openai resolves
-????????? .agents/skills/            # [NEW] installed community skills
-???   ????????? emil-design-eng/SKILL.md   # Emil Kowalski motion/craft philosophy
-???   ????????? taste/SKILL.md             # anti-slop frontend directives (taste-skill v1)
-???   ????????? impeccable/SKILL.md        # distilled pbakaus/impeccable design passes + bans
-????????? static/
-???   ????????? css/app.css            # entire design system (light theme, tokens) ~700 lines
-???   ????????? js/app.js              # motion layer: reveals, counters, rings, toasts, confetti
-???   ????????? uploads/interviews/    # recorded HR audio (gitignored)
-????????? templates/
-    ????????? base.html              # layout: nav, toasts, footer, SVG gradient defs
-    ????????? index.html             # landing page (hero, features, journey, roles, FAQ, CTA)
-    ????????? login.html             # sign in
-    ????????? register.html          # create account (candidate/recruiter)
-    ????????? candidate_dashboard.html
-    ????????? recruiter_dashboard.html
-    ????????? interview.html         # all 3 rounds incl. live HR JS (MediaRecorder + FaceDetector)
-    ????????? report.html            # scorecard, per-question audit, growth plan
-    ????????? 404.html               # styled not-found page
+├── app.py                     # ENTIRE backend: config, DB, scoring, all routes (~1330 lines)
+├── README.md                  # user-facing docs (some copy is stale — see §12)
+├── requirements.txt           # Python deps (unpinned)
+├── requirements.zip           # legacy zip, unknown contents, likely an old requirements archive — not used by anything
+├── sample_resume.txt          # sample resume used to test the resume parser
+├── today.c                    # EMPTY file, junk — safe to delete
+├── airecruit.db               # SQLite DB, auto-created, gitignored
+├── DESIGN.md                  # [NEW] design-system context (tokens, type, motion, bans)├── migrate.txt                  # this file
+├── tests/test_scoring.py        # unit tests for scoring functions (unittest, no DB)
+├── .gitignore                 # .venv/, __pycache__, *.pyc, airecruit.db, static/uploads/*
+├── .vscode/settings.json      # [NEW] pins Python interpreter to .venv so openai resolves
+├── .agents/skills/            # [NEW] installed community skills
+│   ├── emil-design-eng/SKILL.md   # Emil Kowalski motion/craft philosophy
+│   ├── taste/SKILL.md             # anti-slop frontend directives (taste-skill v1)
+│   └── impeccable/SKILL.md        # distilled pbakaus/impeccable design passes + bans
+├── static/
+│   ├── css/app.css            # entire design system (light theme, tokens) ~700 lines
+│   ├── js/app.js              # motion layer: reveals, counters, rings, toasts, confetti
+│   └── uploads/interviews/    # recorded HR audio (gitignored)
+└── templates/
+    ├── base.html              # layout: nav, toasts, footer, SVG gradient defs
+    ├── index.html             # landing page (hero, features, journey, roles, FAQ, CTA)
+    ├── login.html             # sign in
+    ├── register.html          # create account (candidate/recruiter)
+    ├── candidate_dashboard.html
+    ├── recruiter_dashboard.html
+    ├── interview.html         # all 3 rounds incl. live HR JS (MediaRecorder + FaceDetector)
+    ├── report.html            # scorecard, per-question audit, growth plan
+    └── 404.html               # styled not-found page
 ```
 
 ---
@@ -110,14 +110,14 @@ seeds banks, and runs ALTER TABLE migrations on startup. Tables:
 | `users` | auth accounts | id, name, email (UNIQUE), password (werkzeug hash), role (`candidate`/`recruiter`, CHECK) |
 | `candidates` | candidate profiles | id, user_id (UNIQUE), skills, education, experience, resume (filename) |
 | `jobs` | job postings | id, recruiter_id, title, company, description, skills |
-| `applications` | candidate???job | id, candidate_id, job_id, status, match_score, UNIQUE(candidate_id, job_id) |
+| `applications` | candidate→job | id, candidate_id, job_id, status, match_score, UNIQUE(candidate_id, job_id) |
 | `questions` | aptitude MCQ pool | id, question, option_a..d, answer (letter), category (`general`/`it-fundamentals`) |
 | `technical_questions` | technical pool | id, question, model_answer, category (`it-software`/`it-data`/`non-sales`/`non-it-general`) |
 | `hr_questions` | HR pool | id, question, keywords (comma-separated) |
 | `interviews` | one attempt per candidate+job | see below |
 | `interview_questions` | audit trail | interview_id, level, question, candidate_answer, score, feedback |
 | `courses` | growth-plan library | id, title, provider, url, focus (`mcq`/`technical`/`hr`), topics |
-| `attempt_questions` | frozen questions shown | attempt_id, round, seq, question, options (JSON), answer, model_answer, keywords ??? PK(attempt_id, round, seq) |
+| `attempt_questions` | frozen questions shown | attempt_id, round, seq, question, options (JSON), answer, model_answer, keywords — PK(attempt_id, round, seq) |
 
 `interviews` columns (fresh + migrated):
 `id, candidate_id, job_id, mcq_score, technical_score, hr_score, final_score,
@@ -126,7 +126,7 @@ audio_path, emotion_score, emotion_tone, facial_presence, facial_expressiveness`
 
 - `stage` in {`aptitude`, `technical`, `hr`, `done`}; `status` in {`in_progress`, `passed`, `failed`}.
 - Migrations are a dict of `column: definition` looped with PRAGMA table_info checks
-  (??~line 383). New columns: add to the dict AND optionally the CREATE TABLE.
+  (§~line 383). New columns: add to the dict AND optionally the CREATE TABLE.
 - Question banks re-seed missing rows only (idempotent). Demo recruiter + 5 demo jobs
   seed the same way.
 
@@ -139,14 +139,14 @@ and wrong-role users to their dashboard.
 
 | Method | Path | Auth | Purpose |
 | --- | --- | --- | --- |
-| GET | `/` | ??? | landing page |
-| GET/POST | `/register` | ??? | create account (role from form; DB CHECK enforces) |
-| GET/POST | `/login` | ??? | session login |
-| GET | `/logout` | ??? | clears session |
-| GET | `/dashboard` | any | redirect by role ??? /candidate or /recruiter |
+| GET | `/` | — | landing page |
+| GET/POST | `/register` | — | create account (role from form; DB CHECK enforces) |
+| GET/POST | `/login` | — | session login |
+| GET | `/logout` | — | clears session |
+| GET | `/dashboard` | any | redirect by role → /candidate or /recruiter |
 | GET | `/candidate` | candidate | dashboard: profile, resume upload, jobs, applications |
 | POST | `/profile` | candidate | update skills/education/experience |
-| POST | `/resume` | candidate | upload PDF/TXT, parse ??? auto-fill profile |
+| POST | `/resume` | candidate | upload PDF/TXT, parse → auto-fill profile |
 | GET | `/apply/<job_id>` | candidate | compute match_score, insert application |
 | GET | `/recruiter` | recruiter | post-job form + ranked applicants (incl. emotion_tone/emotion_score from latest finished interview) |
 | POST | `/job/new` | recruiter | create job |
@@ -164,14 +164,14 @@ and wrong-role users to their dashboard.
 
 ## 6. Interview engine (flow, gating, question generation)
 
-Flow: `aptitude ??? technical ??? hr ??? done`.
+Flow: `aptitude → technical → hr → done`.
 - **Aptitude**: 5 MCQs (`APTITUDE_PER_ROUND`). Score = correct/total*100.
-  - ??? 60 (`ROUND_PASS_MARK`) ??? stage `technical`.
-  - < 60 ??? stage `done`, status `failed` ??? report with growth plan.
+  - ≥ 60 (`ROUND_PASS_MARK`) → stage `technical`.
+  - < 60 → stage `done`, status `failed` → report with growth plan.
 - **Technical**: 1 open question. [RECENT] Score is recorded but the candidate
-  **always advances to `hr`** (the technical???HR gate was removed on request).
-- **HR**: spoken/typed answer + camera. Pass (`hr_score ??? 60`) ??? status `passed`;
-  fail ??? status `failed`. `final_score = avg(aptitude, technical, hr)`.
+  **always advances to `hr`** (the technical→HR gate was removed on request).
+- **HR**: spoken/typed answer + camera. Pass (`hr_score ≥ 60`) → status `passed`;
+  fail → status `failed`. `final_score = avg(aptitude, technical, hr)`.
 - Retaking: a new attempt starts at Round 1. Only ONE in-progress attempt per
   candidate+job (query filters `status='in_progress'`).
 
@@ -179,42 +179,42 @@ Question preparation (`prepare_round_questions`): questions are materialized int
 `attempt_questions` the first time a round is viewed, so refreshes reuse the same
 questions and scoring always matches what the candidate saw.
 
-- **Aptitude pool**: if `OPENAI_API_KEY` ??? LLM drafts 5 MCQs (`_agent_aptitude_questions`).
+- **Aptitude pool**: if `OPENAI_API_KEY` → LLM drafts 5 MCQs (`_agent_aptitude_questions`).
   Fallback: `general` bank, plus `it-fundamentals` for IT jobs, `ORDER BY RANDOM() LIMIT 5`.
-  Options are shuffled ??? the stored answer letter is recomputed AFTER the shuffle
-  [RECENT FIX, see ??11].
-- **Technical pool**: if key ??? LLM drafts one Q+A. Fallback: role-matched pool via
-  `technical_pool_slug()`: IT ??? `it-software`/`it-data`/`infra`; Non-IT ??? `non-sales`/`non-it-general`.
+  Options are shuffled — the stored answer letter is recomputed AFTER the shuffle
+  [RECENT FIX, see §11].
+- **Technical pool**: if key → LLM drafts one Q+A. Fallback: role-matched pool via
+  `technical_pool_slug()`: IT → `it-software`/`it-data`/`infra`; Non-IT → `non-sales`/`non-it-general`.
 - **HR pool**: 1 random row from `hr_questions` (10 items).
 
-Role classification (`job_category`): keyword scoring over title+skills+description ???
+Role classification (`job_category`): keyword scoring over title+skills+description →
 slug/domain/label (data, software, infra, sales, finance, hr-admin, support, general).
 
 ## 7. Scoring formulas (exact)
 
 - **AI match** (`match_score`): TF-IDF over [candidate profile] vs [title+desc+skills],
-  cosine ?? 100, rounded 2dp. Empty strings replaced with "no information" to avoid
+  cosine × 100, rounded 2dp. Empty strings replaced with "no information" to avoid
   vectorizer crashes.
 - **Aptitude**: `correct / len(rows) * 100`.
 - **Technical** (`score_technical`): `similarity*0.6 + keyword_coverage*0.4`, where
   similarity = match_score(candidate, model_answer) and coverage = fraction of the
   model answer's top-10 keywords present in the candidate text. Word-count caps:
-  <20 words ??? score ??? 40; <35 words ??? ??? 60.
+  <20 words → score ≤ 40; <35 words → ≤ 60.
 - **HR content** (`evaluate_hr_answer`): `relevance*0.40 + structure*0.35 +
   communication*0.25`. relevance = cosine vs base + question keywords; structure =
   length (word_count/90) + STAR/hit terms; communication = VADER compound mapped +
   length. Short answers (<12 words) capped. Optional LLM judge (`llm_hr_judge`)
   replaces this when key is set (returns relevance/structure/communication/hr_score).
 - **Audio score** (in `/api/audio-upload`): `min(100, rms*2600)*0.55 +
-  (1-silence)*100*0.45` ??? audibility + speech coverage only.
+  (1-silence)*100*0.45` — audibility + speech coverage only.
 - **Emotional context** (`emotion_readout`) [RECENT]: `tone_score` = sentiment*0.6 +
-  confidence*0.4; sentiment = VADER compound mapped to 0???100 (label positive/neutral/
-  reserved at ??0.15), confidence = 50 + agency_words*3 ??? hedge_words*8 (clamped).
+  confidence*0.4; sentiment = VADER compound mapped to 0–100 (label positive/neutral/
+  reserved at ±0.15), confidence = 50 + agency_words*3 − hedge_words*8 (clamped).
   `facial_score` = presence*70 + expressiveness*30. If camera data present:
   emotion = tone*0.5 + facial*0.5, else emotion = tone. Returns score, tone, sentiment,
   confidence, facial_presence%, facial_expressiveness%, camera_used, label.
 - **HR round total**: `content*0.65 + audio_score*0.10 + emotion_score*0.25`
-  [RECENT ??? was 0.90/0.10].
+  [RECENT — was 0.90/0.10].
 - **Final**: `round((aptitude + technical + hr) / 3, 2)`.
 - **Growth plan** (`recommend_courses`): for attempted rounds scoring <60, pick courses
   whose focus matches, ranked by token overlap with the job text; up to 3. `ai_course_guidance`
@@ -223,19 +223,19 @@ slug/domain/label (data, software, infra, sales, finance, hr-admin, support, gen
 ## 8. Frontend
 
 ### Design system
-- [OUTDATED ??? see below] `static/css/app.css` originally used light zinc neutrals with
+- [OUTDATED — see below] `static/css/app.css` originally used light zinc neutrals with
   a blue accent. **Since the dark-theme pass, the live system is a warm graphite dark
-  theme (`--bg #17171b`) with a single violet accent (`#8b5cf6`) ??? `DESIGN.md` is the
+  theme (`--bg #17171b`) with a single violet accent (`#8b5cf6`) — `DESIGN.md` is the
   current source of truth.**
-- Class names are stable hooks ??? many are referenced by JS (below). Do NOT rename
+- Class names are stable hooks — many are referenced by JS (below). Do NOT rename
   classes/IDs without updating both template and JS/CSS.
 - `templates/base.html` holds the SVG gradient defs `#ringGrad`/`#gradStroke` used by
-  score rings and icons ??? they were re-tinted to blue.
+  score rings and icons — they were re-tinted to blue.
 
 ### JS behaviors (`static/js/app.js`)
-Runs on every page. All lookups are guarded (`if (el)`) ??? removed elements no-op:
+Runs on every page. All lookups are guarded (`if (el)`) — removed elements no-op:
 - Cursor glow, aurora parallax, particles canvas (markup removed in redesign; guards remain)
-- IntersectionObserver reveals (`.reveal` ??? `.in`), animated counters (`[data-count]`),
+- IntersectionObserver reveals (`.reveal` → `.in`), animated counters (`[data-count]`),
   progress bars (`[data-fill]`), score rings (`[data-ring]`; mini-ring circumference 138.2,
   large 439.82)
 - Magnetic buttons (`.magnetic`), tilt cards (`.tilt`)
@@ -251,11 +251,11 @@ Key elements/IDs (do not rename): `#candidateVideo`, `#cameraPlaceholder`,
 hidden inputs: `audio_score/audio_duration/audio_rms/audio_silence/audio_path` and
 [RECENT] `facial_presence/facial_expressiveness`.
 
-Flow: enableDevices (getUserMedia) ??? startAnswer (MediaRecorder on audio track only,
-+ [RECENT] FaceDetector sampling every 700ms into a 160??120 canvas: face presence +
-mouth-openness expressiveness) ??? stopAnswer (stops recorder, Web Audio RMS/silence
+Flow: enableDevices (getUserMedia) → startAnswer (MediaRecorder on audio track only,
++ [RECENT] FaceDetector sampling every 700ms into a 160×120 canvas: face presence +
+mouth-openness expressiveness) → stopAnswer (stops recorder, Web Audio RMS/silence
 sampling, uploads blob to /api/audio-upload, optionally transcribes, optionally
-previews /api/hr-evaluate, reveals the textarea for typed fallback) ??? submit.
+previews /api/hr-evaluate, reveals the textarea for typed fallback) → submit.
 
 Notes: `FaceDetector` is Chromium-only; if absent, facial inputs stay 0 and the
 emotional score falls back to text tone. Camera/mic require a secure context
@@ -263,91 +263,91 @@ emotional score falls back to text tone. Camera/mic require a secure context
 
 ## 9. Copy / content (all templates)
 
-- Landing (`index.html`): hero, problem/fix band, feature bento (asymmetric 2-col ???
+- Landing (`index.html`): hero, problem/fix band, feature bento (asymmetric 2-col —
   the old 3-equal-cards row was removed), journey (stacked divided rows), role cards,
   FAQ (7 items), CTA. FAQ copy reflects current rules: aptitude gates, technical
   always advances, HR determines pass, HR = 65/10/25 with emotional context.
 - Dashboards, interview, report: self-explanatory; all Jinja variables come from the
-  routes in ??5. Do not remove `data-count`/`data-fill`/`data-ring` attributes (JS drives them).
-- Convention: no emojis in UI markup ??? inline SVGs instead (enforced by taste skill).
+  routes in §5. Do not remove `data-count`/`data-fill`/`data-ring` attributes (JS drives them).
+- Convention: no emojis in UI markup — inline SVGs instead (enforced by taste skill).
 
 ## 10. Config knobs (top of app.py)
 
-`MCQ_PER_INTERVIEW = 5` ?? `ROUND_PASS_MARK = 60.0` ?? `DB = "airecruit.db"` ??
-`MAX_CONTENT_LENGTH = 12MB` ?? `app.secret_key` hardcoded (demo) ?? `ALLOWED_EXTENSIONS = {pdf, txt}`
-?? `OPENAI_API_KEY` env var gates all AI features ?? `app.run(debug=True, port 5000)`.
+`MCQ_PER_INTERVIEW = 5` · `ROUND_PASS_MARK = 60.0` · `DB = "airecruit.db"` ·
+`MAX_CONTENT_LENGTH = 12MB` · `app.secret_key` hardcoded (demo) · `ALLOWED_EXTENSIONS = {pdf, txt}`
+· `OPENAI_API_KEY` env var gates all AI features · `app.run(debug=True, port 5000)`.
 
-## 11. Recent changes in this session [RECENT ??? do not revert]
+## 11. Recent changes in this session [RECENT — do not revert]
 
-1. **openai import resolution** ??? `openai` 3.7.0 IS installed in `.venv`; the "could
+1. **openai import resolution** — `openai` 3.7.0 IS installed in `.venv`; the "could
    not be resolved" error was the editor using the wrong interpreter. Fix: created
-   `.vscode/settings.json` (`python.defaultInterpreterPath` ??? `${workspaceFolder}/.venv/Scripts/python.exe`).
+   `.vscode/settings.json` (`python.defaultInterpreterPath` → `${workspaceFolder}/.venv/Scripts/python.exe`).
    Verified 3.7.0 API-compatible with the code (chat.completions, message.content,
    transcriptions, FileTypes 3-tuple). If reinstalling, consider pinning `openai<3`.
-2. **MCQ shuffle bug fix** ??? stored answer letter now resolves AFTER options are
+2. **MCQ shuffle bug fix** — stored answer letter now resolves AFTER options are
    shuffled (both the local pool path and the AI-generated path in
    `prepare_round_questions`/`_agent_aptitude_questions`). Before, ~3/4 of aptitude
    questions were marked against the wrong option.
-3. **UI redesign** ??? dark glassmorphism ??? light zinc + single blue accent + Geist
+3. **UI redesign** — dark glassmorphism → light zinc + single blue accent + Geist
    fonts; removed aurora/grid/particles/cursor-glow; asymmetric feature grid; stacked
-   journey; emoji ??? SVG. See `DESIGN.md` and `.agents/skills/`.
-4. **Removed technical???HR gate** ??? `submit_technical` always advances; aptitude gate
+   journey; emoji → SVG. See `DESIGN.md` and `.agents/skills/`.
+4. **Removed technical→HR gate** — `submit_technical` always advances; aptitude gate
    and HR pass/fail remain. Copy updated across README/index/interview/report/login.
-5. **Emotional context in HR** ??? 25% weight, language tone (VADER + confidence cues)
+5. **Emotional context in HR** — 25% weight, language tone (VADER + confidence cues)
    + camera engagement (FaceDetector presence/expressiveness); report row + recruiter
    column; privacy copy rewritten to be honest (measures tone/engagement signals, never
    personality/honesty/identity).
-6. **Finishing pass** ??? fixed `recommend_courses` KeyError (pool.get fallback) and
+6. **Finishing pass** — fixed `recommend_courses` KeyError (pool.get fallback) and
    the `candidates.resume` old-DB migration gap; `ROUND_LABELS` capitalization;
    register route now validates role + required fields instead of crashing/misleading;
    MCQ radio inputs are keyboard-focusable (visually-hidden instead of display:none)
    with a focus ring; mobile nav wraps and hides `.nav-user` on small screens; added
    a styled 404 handler/template; stale copy fixed (README "40/35/25", landing mock
-   "Weighted 40 ?? 35 ?? 25"); `requirements.txt` pinned to the verified versions;
+   "Weighted 40 · 35 · 25"); `requirements.txt` pinned to the verified versions;
    first unit tests added under `tests/` (pure scoring functions only).
 
 ## 12. Known issues, gotchas, and stale copy
 
-- **`flask run` won't seed the DB** ??? must use `python app.py`.
-- **requirements.txt unpinned** ??? `openai` resolved to 3.7.0 (v3 SDK); code was
+- **`flask run` won't seed the DB** — must use `python app.py`.
+- **requirements.txt unpinned** — `openai` resolved to 3.7.0 (v3 SDK); code was
   written against 2.x-style API but verified compatible. scikit-learn 1.9.0 needs
-  Python ???3.11-ish; README says 3.9+ (minor mismatch).
+  Python ≥3.11-ish; README says 3.9+ (minor mismatch).
 - **Stale README/UI copy**: README says candidates are "scored (MCQ 40% / Technical
-  35% / HR 25%)" in the recruiter flow ??? the code uses avg-of-three-rounds. The
-  landing mock says "Weighted 40 ?? 35 ?? 25" ??? same stale model. Leave unless asked.
+  35% / HR 25%)" in the recruiter flow — the code uses avg-of-three-rounds. The
+  landing mock says "Weighted 40 · 35 · 25" — same stale model. Leave unless asked.
 - **`FaceDetector`** (facial engagement) works in Chromium only; graceful fallback exists.
-- **Transcription model** is `gpt-4o-mini-transcribe` ??? needs a key with access; on
+- **Transcription model** is `gpt-4o-mini-transcribe` — needs a key with access; on
   failure the UI falls back to a typed answer.
-- **Agent host environment**: this machine has NO bash (Git for Windows not installed) ???
+- **Agent host environment**: this machine has NO bash (Git for Windows not installed) —
   terminal commands from the agent fail with "Bash is required". If the agent needs a
   shell, set `CODEBUFF_GIT_BASH_PATH` to a Git bash.exe, or run commands manually.
-- **`today.c`** is an empty junk file; **`requirements.zip`** is a legacy archive ??? both
+- **`today.c`** is an empty junk file; **`requirements.zip`** is a legacy archive — both
   unused; safe to remove.
 - Demo secret key + debug mode are fine for a demo, not production. Audio files live
-  under `static/uploads/interviews/` (public path ??? README notes to move to private
+  under `static/uploads/interviews/` (public path — README notes to move to private
   storage for production).
 
 ## 13. Verification checklist (run after any change)
 
 1. `.venv\Scripts\python.exe app.py` boots without errors; DB migrates/seeds.
-2. Register a candidate ??? dashboard loads. Upload `sample_resume.txt` ??? skills parsed.
-3. Apply to a job ??? match % appears. Take interview:
-   - Aptitude: answer some wrong ??? expect fail + growth plan; retry ??? pass ??? technical.
-   - Technical: answer anything ??? always advances to HR now.
-   - HR (Chrome, camera on): record ??? audio sampled, face presence note, submit.
+2. Register a candidate → dashboard loads. Upload `sample_resume.txt` → skills parsed.
+3. Apply to a job → match % appears. Take interview:
+   - Aptitude: answer some wrong → expect fail + growth plan; retry → pass → technical.
+   - Technical: answer anything → always advances to HR now.
+   - HR (Chrome, camera on): record → audio sampled, face presence note, submit.
 4. Report: ring + aptitude/technical/HR/audio/emotional-context rows + question audit.
-5. Recruiter login ??? post job, view ranked applicants with Emotional Context column.
-6. Set `OPENAI_API_KEY` ??? aptitude/technical AI generation + transcription + LLM HR judge.
+5. Recruiter login → post job, view ranked applicants with Emotional Context column.
+6. Set `OPENAI_API_KEY` → aptitude/technical AI generation + transcription + LLM HR judge.
 
 ## 14. Conventions for the next AI
 
 - Read `DESIGN.md` + `.agents/skills/` before UI work; apply emil-design-eng's motion
   rules, taste's bans (no Inter, one accent, no 3-equal-card rows, no emoji), and
-  impeccable's audit???polish discipline.
-- Keep class names / element IDs stable ??? JS hooks into them.
+  impeccable's audit→polish discipline.
+- Keep class names / element IDs stable — JS hooks into them.
 - Match existing style: 2-space indent in HTML/CSS/JS, sqlite3.Row attribute access,
   `flash()` + redirect after POST, no ORM.
 - Add new scoring inputs as form fields (hidden inputs) + DB columns via the migration
   dict in `init_db()`; keep every score explainable and visible on the report.
 - When changing behavior, update the matching copy in README, landing FAQ, and
-  interview/report notes ??? stale copy has been a recurring issue.
+  interview/report notes — stale copy has been a recurring issue.

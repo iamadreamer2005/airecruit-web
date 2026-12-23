@@ -1,4 +1,4 @@
-# Render Blueprint (optional) ??? alternatively create a Web Service in the Render
+# Render Blueprint (optional) — alternatively create a Web Service in the Render
 # dashboard and set Root Directory = AIRecruit_Phase2_FINAL_VSCode.
 services:
   - type: web
@@ -22,7 +22,7 @@ services:
         value: /tmp/airecruit_uploads
       - key: GUNICORN_WORKERS
         value: "2"
-      # Optional AI features ??? add these in Render Dashboard > Environment
+      # Optional AI features — add these in Render Dashboard > Environment
       # (never commit real keys to git):
       # OPENAI_API_KEY=sk-...       # AI question generation, LLM HR judge, transcription, growth plans
       # NVIDIA_NIM_API_KEY=nvapi-... # Speech-to-text transcription (used before OpenAI when both are set)

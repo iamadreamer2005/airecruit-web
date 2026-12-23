@@ -3,14 +3,14 @@ name: impeccable
 description: The missing design vocabulary for agents (distilled from pbakaus/impeccable). Named design passes, enforced anti-patterns, and design-system respect for impeccable frontend design. Use when designing, auditing, or polishing any UI.
 ---
 
-# Impeccable ??? The Missing Design Vocabulary for Agents
+# Impeccable — The Missing Design Vocabulary for Agents
 
 > Distilled from pbakaus/impeccable (github.com/pbakaus/impeccable, impeccable.style). The original ships 22 command skills; this is the operational core, condensed for offline use.
 
 ## Core Beliefs
 
 1. **Respect the design system.** Inherit the project's tokens, components, and conventions instead of overwriting them. New work fits the system, not the model's defaults. Before touching a pixel, scan the codebase: tokens (colors, font sizes, spacing), component inventory, and any DESIGN.md brand rules.
-2. **Context before aesthetics.** Read project context first (PRODUCT.md ??? what the product is and who it's for; DESIGN.md ??? brand surfaces vs product surfaces) before making design choices. A dashboard for accountants and a landing page for a game studio get different treatments from the same prompt.
+2. **Context before aesthetics.** Read project context first (PRODUCT.md — what the product is and who it's for; DESIGN.md — brand surfaces vs product surfaces) before making design choices. A dashboard for accountants and a landing page for a game studio get different treatments from the same prompt.
 3. **Lifecycle, not one-shot "improve".** Use distinct named passes for different jobs. Never polish a layout you haven't audited; polish compounds broken hierarchy.
 4. **Anti-patterns are enforced, not suggested.** Generic AI layouts are the fastest way to make a shipped product look unfinished. Refuse the defaults.
 
@@ -23,7 +23,7 @@ description: The missing design vocabulary for agents (distilled from pbakaus/im
 | `arrange` | Spatial organization, alignment, rhythm, grouping |
 | `typeset` | Typography: hierarchy, scale, measure, pairing |
 | `colorize` | Color: palette, contrast, semantic color discipline |
-| `audit` | Find problems: hierarchy gaps, UX breaks, visual noise ??? diagnose before fixing |
+| `audit` | Find problems: hierarchy gaps, UX breaks, visual noise — diagnose before fixing |
 | `polish` | Finishing passes: spacing, alignment, states, details that make it feel finished |
 | `harden` | Make it production-solid: states, edge cases, empty/loading/error, responsive, a11y |
 | `bolder` / `quieter` | Two halves of voice. Loud or restrained, never neutral. Push the design's personality up or down |
@@ -52,13 +52,13 @@ description: The missing design vocabulary for agents (distilled from pbakaus/im
 
 - **No glassmorphism as a default.** Frosted-glass cards are not a design system. Use solid surfaces, 1px borders, and subtle elevation.
 - **No gradient text.** Headlines are solid ink; gradients cheapen type and hurt contrast.
-- **No side-stripe borders.** The colored 3px left bar on cards/lists is a clich?? ??? use full-bleed borders or nothing.
+- **No side-stripe borders.** The colored 3px left bar on cards/lists is a cliché — use full-bleed borders or nothing.
 - **No generic AI cards everywhere.** Not everything is a card. Use `border-t` / `divide-y` / negative space to group data.
 - **No neon/outer glows, no purple-blue "AI" gradients, no drop-shadow on text.**
 - **No centered hero + 3-equal-column feature rows by default.**
-- **No pure black (`#000`), no default shadows on everything ??? use tinted, diffused shadows sparingly.**
+- **No pure black (`#000`), no default shadows on everything — use tinted, diffused shadows sparingly.**
 - **No `transition: all`; no `scale(0)` entrances; no `ease-in` on UI; nothing over 300ms for interface motion** (see emil-design-eng for the motion framework).
-- **No unexplained dark mode or light mode switch** ??? match the existing system.
+- **No unexplained dark mode or light mode switch** — match the existing system.
 
 ## Polish & Harden Checklist
 

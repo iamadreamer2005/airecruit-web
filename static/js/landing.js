@@ -1,7 +1,7 @@
 /* ============================================================
-   AIRECRUIT ??? LANDING MOTION ENGINE (landing page only)
-   Three.js hero orb ?? GSAP ScrollTrigger reveals ?? ticker
-   spotlight cards ?? parallax chips ?? journey progress rail
+   AIRECRUIT — LANDING MOTION ENGINE (landing page only)
+   Three.js hero orb · GSAP ScrollTrigger reveals · ticker
+   spotlight cards · parallax chips · journey progress rail
    All guarded: page degrades to static content if CDNs fail
    or prefers-reduced-motion is set.
    ============================================================ */
@@ -22,7 +22,7 @@
   });
 
   /* ================================================================
-     THREE.JS ??? hero orb: wireframe core + particle shell + scroll
+     THREE.JS — hero orb: wireframe core + particle shell + scroll
      ================================================================ */
   const canvas = document.getElementById("orb-canvas");
   if (canvas && hasThree && !reduce) {
@@ -102,7 +102,7 @@
   }
 
   /* ================================================================
-     GSAP + ScrollTrigger ??? scroll choreography
+     GSAP + ScrollTrigger — scroll choreography
      ================================================================ */
   const tickerBand = document.getElementById("tickerBand");
   if (hasGsap && !reduce) {
