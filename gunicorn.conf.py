@@ -8,11 +8,13 @@ import multiprocessing
 bind = os.environ.get("GUNICORN_BIND") or f"0.0.0.0:{os.environ.get('PORT', '5000')}"
 backlog = 2048
 
-# Worker processes
-workers = int(os.environ.get("GUNICORN_WORKERS", min(2, multiprocessing.cpu_count() or 1)))
+# Worker processes — 1 by default keeps memory usage safe on 512 MB free tiers;
+# override with GUNICORN_WORKERS on larger hosts.
+workers = int(os.environ.get("GUNICORN_WORKERS", 1))
 worker_class = os.environ.get("GUNICORN_WORKER_CLASS", "sync")
 worker_connections = 1000
-timeout = 30
+# Allow slower LLM / transcription calls to complete without being killed.
+timeout = int(os.environ.get("GUNICORN_TIMEOUT", 120))
 keepalive = 2
 
 # Restart workers after this many requests (prevents memory leaks)
@@ -38,15 +40,3 @@ preload_app = True
 
 # Graceful shutdown
 graceful_timeout = 30
-
-def when_ready(server):
-    server.log.info("AIRecruit server ready. Listening on %s", bind)
-
-def worker_int(worker):
-    worker.log.info("Worker %d received INT signal", worker.pid)
-
-def pre_fork(server, worker):
-    server.log.info("Pre-fork: worker %d", worker.pid)
-
-def post_fork(server, worker):
-    server.log.info("Post-fork: worker %d", worker.pid)
