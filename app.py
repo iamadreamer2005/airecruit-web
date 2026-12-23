@@ -86,6 +86,9 @@ else:
 MCQ_PER_INTERVIEW = 5   # aptitude MCQ questions drawn per round-1 attempt
 APTITUDE_PER_ROUND = MCQ_PER_INTERVIEW
 ROUND_PASS_MARK = 60.0  # a round must score >= this mark to advance to the next
+# Hard timeout for every LLM HTTP call so a slow provider can never stall the
+# free-tier worker (Render kills workers that exceed request timeouts).
+LLM_REQUEST_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "20"))
 
 app.config['MAX_CONTENT_LENGTH'] = 12 * 1024 * 1024
 # Private uploads folder (outside static/); override with UPLOAD_DIR on hosted deploys
@@ -434,6 +437,13 @@ def init_db():
         conn.execute("INSERT INTO users(name,email,password,role) VALUES(?,?,?,?)",
                      ("Demo Recruiter", "recruiter@airecruit.com", generate_password_hash("123456"), "recruiter"))
         recruiter_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+    # Demo candidate account (same password) so the whole flow can be walked live.
+    demo_candidate = conn.execute("SELECT id FROM users WHERE email='candidate@airecruit.com'").fetchone()
+    if not demo_candidate:
+        conn.execute("INSERT INTO users(name,email,password,role) VALUES(?,?,?,?)",
+                     ("Demo Candidate", "candidate@airecruit.com", generate_password_hash("123456"), "candidate"))
+        demo_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+        conn.execute("INSERT INTO candidates(user_id) VALUES(?)", (demo_id,))
     for title, company, description, skills in DEMO_JOBS:
         exists = conn.execute("SELECT 1 FROM jobs WHERE title=? AND company=?", (title, company)).fetchone()
         if not exists:
@@ -683,7 +693,8 @@ def ai_course_guidance(job_title, scores, recommendations):
                              f"HR {scores.get('hr', 0):.0f}%. Available courses:\n{catalog}")},
             ],
             temperature=0.5,
-            max_tokens=800)
+            max_tokens=800,
+            timeout=LLM_REQUEST_TIMEOUT)
         return (response.choices[0].message.content or "").strip()
     except Exception:
         app.logger.warning("AI course guidance unavailable; using the local plan.", exc_info=True)
@@ -760,6 +771,12 @@ def _ai_enabled():
     return _llm_provider()[0] is not None
 
 
+def _ai_questions_enabled():
+    """Role-aware curated banks are instant and reliable on free hosting; set AI_QUESTIONS=1
+    to let an LLM draft questions from the job posting instead (can be slow)."""
+    return _ai_enabled() and os.environ.get("AI_QUESTIONS", "0") == "1"
+
+
 def _llm_client():
     """OpenAI-compatible client for either OpenAI or NVIDIA NIM (no OpenAI credits needed)."""
     provider, key = _llm_provider()
@@ -778,6 +795,7 @@ def _chat_json(messages, temperature=0.5, max_tokens=3000):
             break
     client, model, provider = _llm_client()
     kwargs = dict(model=model, messages=messages, temperature=temperature, max_tokens=max_tokens)
+    kwargs["timeout"] = LLM_REQUEST_TIMEOUT
     if provider == "openai":
         kwargs["response_format"] = {"type": "json_object"}
     response = client.chat.completions.create(**kwargs)
@@ -866,7 +884,7 @@ def prepare_round_questions(conn, attempt, job, category):
     if not existing:
         if round_name == "aptitude":
             picks = []
-            if _ai_enabled():
+            if _ai_questions_enabled():
                 try:
                     picks = _agent_aptitude_questions(job, category) or []
                 except Exception:
@@ -895,7 +913,7 @@ def prepare_round_questions(conn, attempt, job, category):
                              (attempt["id"], round_name, seq, item["question"], json.dumps(item["options"]), item["answer"]))
         elif round_name == "technical":
             pick = None
-            if _ai_enabled():
+            if _ai_questions_enabled():
                 try:
                     pick = _agent_technical_question(job, category)
                 except Exception:
