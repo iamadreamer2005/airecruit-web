@@ -2,8 +2,8 @@
 {% block content %}
 <div class="interview-head reveal">
 <span class="eyebrow">AI ASSESSMENT CENTER</span>
-<h1>{{job.title}} <span class="gradient-text">?? {{ phase_names[round_idx] }}</span></h1>
-<p>Score at least {{ pass_mark }}% in the aptitude round to unlock the rest ??? your technical round always advances to HR.</p>
+<h1>{{job.title}} <span class="gradient-text">· {{ phase_names[round_idx] }}</span></h1>
+<p>Score at least {{ pass_mark }}% in the aptitude round to unlock the rest — your technical round always advances to HR.</p>
 </div>
 
 <div class="phase-progress reveal" style="transition-delay:.1s">
@@ -19,8 +19,8 @@
 <form method="post" action="/interview/{{job.id}}/aptitude">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <section class="glass-card panel interview-section reveal" style="transition-delay:.16s">
-<div class="round-label">ROUND 01 <span>APTITUDE ?? ROLE-AWARE REASONING</span></div>
-<div class="role-note"><span class="chip violet">Role profile: {{ category.label }}</span><span class="chip cyan">{{ questions|length }} questions ?? answer every one</span></div>
+<div class="round-label">ROUND 01 <span>APTITUDE · ROLE-AWARE REASONING</span></div>
+<div class="role-note"><span class="chip violet">Role profile: {{ category.label }}</span><span class="chip cyan">{{ questions|length }} questions · answer every one</span></div>
 {% for q in questions %}
 <div class="question-card">
 <div class="q-number">{{ "%02d"|format(loop.index) }}</div>
@@ -31,37 +31,37 @@
 </div></div>
 {% endfor %}
 </section>
-<button class="primary-btn submit-interview magnetic" type="submit">Submit aptitude round <span>???</span></button>
+<button class="primary-btn submit-interview magnetic" type="submit">Submit aptitude round <span>→</span></button>
 </form>
 
 {% elif current_round == "technical" %}
 <form method="post" action="/interview/{{job.id}}/technical">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <section class="glass-card panel interview-section reveal" style="transition-delay:.16s">
-<div class="round-label">ROUND 02 <span>TECHNICAL ?? ROLE-SPECIFIC</span></div>
+<div class="round-label">ROUND 02 <span>TECHNICAL · ROLE-SPECIFIC</span></div>
 <div class="role-note"><span class="chip violet">Role profile: {{ category.label }}</span><span class="chip cyan">Explain thoroughly to score high</span></div>
 {% for q in questions %}
 <h2 style="margin:4px 0 8px">{{ q.question }}</h2>
 {% endfor %}
-<p class="muted">Write a complete, structured answer. Depth, precise terminology and examples are scored ??? one-liners are capped.</p>
+<p class="muted">Write a complete, structured answer. Depth, precise terminology and examples are scored — one-liners are capped.</p>
 <textarea class="modern-input answer-box" name="technical_answer" required placeholder="Type your answer here..."></textarea>
 </section>
-<button class="primary-btn submit-interview magnetic" type="submit">Submit technical round <span>???</span></button>
+<button class="primary-btn submit-interview magnetic" type="submit">Submit technical round <span>→</span></button>
 </form>
 
 {% elif current_round == "hr" %}
 <form method="post" action="/interview/{{job.id}}/hr">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <section class="glass-card panel interview-section hr-live-section reveal" style="transition-delay:.16s">
-<div class="round-label">ROUND 03 <span>LIVE HR ROUND ?? CAMERA + MICROPHONE</span></div>
-<div class="role-note"><span class="chip violet">Role profile: {{ category.label }}</span><span class="chip cyan">Answer aloud ??? or type if recording is unavailable</span></div>
+<div class="round-label">ROUND 03 <span>LIVE HR ROUND · CAMERA + MICROPHONE</span></div>
+<div class="role-note"><span class="chip violet">Role profile: {{ category.label }}</span><span class="chip cyan">Answer aloud — or type if recording is unavailable</span></div>
 <div class="hr-layout">
 <div class="camera-card">
 <div class="camera-top"><span><i class="status-dot"></i> LIVE CAMERA</span><span id="recordingState">READY</span></div>
 <div id="faceDetectorStatus" class="face-detector-status"></div>
 <div class="video-wrap"><video id="candidateVideo" autoplay muted playsinline></video>
-<div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>Camera ready</h3><p>Click ???Enable camera &amp; mic??? to start.</p></div><div class="scan-line"></div></div>
-<div class="device-status"><span id="cameraStatus">??? Camera: OFF</span><span id="micStatus">??? Mic: OFF</span></div>
+<div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>Camera ready</h3><p>Click “Enable camera &amp; mic” to start.</p></div><div class="scan-line"></div></div>
+<div class="device-status"><span id="cameraStatus">◉ Camera: OFF</span><span id="micStatus">◉ Mic: OFF</span></div>
 <button type="button" class="primary-btn w-100 magnetic" id="startDevices">Enable camera &amp; mic</button>
 </div>
 
@@ -70,10 +70,10 @@
 <div class="question-bubble"><span class="eyebrow">BEHAVIORAL QUESTION</span><h2>{% for q in questions %}{{ q.question }}{% endfor %}</h2></div>
 <div class="voice-visualizer" id="voiceVisualizer">{% for i in range(24) %}<i></i>{% endfor %}</div>
 <div class="live-caption" id="liveCaption">Your spoken answer will appear here...</div>
-<div class="hr-controls"><button type="button" class="ghost-btn" id="startAnswer" disabled>??? Start answer</button><button type="button" class="stop-btn" id="stopAnswer" disabled>??? End answer</button></div>
-<div class="ai-feedback"><div><span>RELEVANCE</span><b id="relScore">???</b></div><div><span>STRUCTURE</span><b id="structScore">???</b></div><div><span>COMMUNICATION</span><b id="commScore">???</b></div></div>
+<div class="hr-controls"><button type="button" class="ghost-btn" id="startAnswer" disabled>● Start answer</button><button type="button" class="stop-btn" id="stopAnswer" disabled>■ End answer</button></div>
+<div class="ai-feedback"><div><span>RELEVANCE</span><b id="relScore">—</b></div><div><span>STRUCTURE</span><b id="structScore">—</b></div><div><span>COMMUNICATION</span><b id="commScore">—</b></div></div>
 </div></div>
-<div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Camera and microphone are controlled by your browser permission. The evaluator scores your spoken-answer content plus explainable tone and engagement signals ??? language sentiment, and camera presence/expressiveness sampled locally in your browser. It never classifies personality, honesty, or identity.</span></div>
+<div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Camera and microphone are controlled by your browser permission. The evaluator scores your spoken-answer content plus explainable tone and engagement signals — language sentiment, and camera presence/expressiveness sampled locally in your browser. It never classifies personality, honesty, or identity.</span></div>
 <textarea name="hr_answer" id="hrAnswer" class="hidden-answer" required placeholder="Type or paste your spoken HR answer here..."></textarea>
 <input type="hidden" name="audio_score" id="audioScore" value="0">
 <input type="hidden" name="audio_duration" id="audioDuration" value="0">
@@ -84,11 +84,11 @@
 <input type="hidden" name="facial_expressiveness" id="facialExpressiveness" value="0">
 <div id="hrReadyMessage" class="hr-ready-message">Enable your camera and microphone, then start your spoken HR answer.</div>
 </section>
-<button class="primary-btn submit-interview magnetic" id="submitInterview" disabled>Submit HR round <span>???</span></button>
+<button class="primary-btn submit-interview magnetic" id="submitInterview" disabled>Submit HR round <span>→</span></button>
 </form>
 {% endif %}
 
-<div class="round-note reveal">{% if current_round == "aptitude" %}Passing mark for this round: <b>{{ pass_mark }}%</b>. Reaching it unlocks the next round ??? everything is scored and explained on your report.{% elif current_round == "technical" %}Your answer is scored and you'll advance to the HR round afterwards ??? everything is explained on your report.{% else %}Everything is scored and explained on your report.{% endif %}</div>
+<div class="round-note reveal">{% if current_round == "aptitude" %}Passing mark for this round: <b>{{ pass_mark }}%</b>. Reaching it unlocks the next round — everything is scored and explained on your report.{% elif current_round == "technical" %}Your answer is scored and you'll advance to the HR round afterwards — everything is explained on your report.{% else %}Everything is scored and explained on your report.{% endif %}</div>
 {% endblock %}
 
 {% block page_scripts %}
@@ -103,7 +103,10 @@ const facialPresence=document.getElementById('facialPresence'),facialExpressiven
 const bars=[...document.querySelectorAll('#voiceVisualizer i')];
 let stream=null,mediaRecorder=null,audioChunks=[],speaking=false,recordStartedAt=0,animFrame=null;
 let latestAudioBlob=null;
-// Facial engagement sampling ??? local & explainable (face presence + expressiveness).
+// Free browser-based live transcription (Chrome/Edge Web Speech API; no API key required).
+let browserRec=null,browserTranscript='';
+const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+// Facial engagement sampling — local & explainable (face presence + expressiveness).
 const faceCanvas=document.createElement('canvas');faceCanvas.width=160;faceCanvas.height=120;
 const faceCtx=faceCanvas.getContext('2d');
 let faceDetector=null,faceSamples=[],faceTimer=null;
@@ -177,7 +180,7 @@ async function enableDevices(){
   if(!navigator.mediaDevices?.getUserMedia) throw new Error('Camera/microphone API unavailable');
   stream=await navigator.mediaDevices.getUserMedia({video:true,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   video.srcObject=stream;placeholder.style.display='none';
-  cameraStatus.textContent='??? Camera: ON';micStatus.textContent='??? Mic: ON';recordingState.textContent='CONNECTED';
+  cameraStatus.textContent='● Camera: ON';micStatus.textContent='● Mic: ON';recordingState.textContent='CONNECTED';
   startDevices.disabled=true;startAnswer.disabled=false;readyMessage.textContent='Devices connected. Start your spoken HR answer.';
   updateFaceDetectorStatus();
  }catch(err){
@@ -251,17 +254,49 @@ async function transcribeAudio(blob){
  }catch(e){console.warn('Server transcription unavailable:',e);return '';}
 }
 
+function startBrowserSpeech(){
+ if(!SpeechAPI)return false;
+ browserTranscript='';
+ try{
+  browserRec=new SpeechAPI();
+  browserRec.lang='en-US';browserRec.continuous=true;browserRec.interimResults=true;browserRec.maxAlternatives=1;
+  browserRec.onresult=e=>{
+   let final='',interim='';
+   for(let i=0;i<e.results.length;i++){
+    if(e.results[i].isFinal)final+=e.results[i][0].transcript+' ';
+    else interim+=e.results[i][0].transcript;
+   }
+   browserTranscript=(final+interim).trim();
+   liveCaption.textContent=browserTranscript||'Listening...';
+  };
+  browserRec.onerror=e=>console.warn('Browser speech recognition:',e.error);
+  browserRec.onend=()=>{if(speaking&&browserRec){try{browserRec.start()}catch(e){}}};
+  browserRec.start();
+  return true;
+ }catch(err){console.warn('Browser speech recognition unavailable:',err);return false;}
+}
+function stopBrowserSpeech(){
+ const active=browserRec;browserRec=null;
+ try{if(active)active.stop()}catch(e){}
+ return browserTranscript.trim();
+}
+
 startAnswer.addEventListener('click',async()=>{
  if(!stream){readyMessage.textContent='Enable camera and microphone first.';return;}
  hrAnswer.value='';liveCaption.textContent='Recording your answer...';speaking=true;
  startAnswer.disabled=true;stopAnswer.disabled=false;recordingState.textContent='RECORDING';listenState.textContent='RECORDING';listenState.classList.add('live');setBars(true);
  const ok=startAudioRecorder();
  if(!ok){speaking=false;startAnswer.disabled=false;stopAnswer.disabled=true;showAnswerBox();submitInterview.disabled=false;readyMessage.textContent='Audio recording is not supported in this browser. Type your HR answer in the box below.';}
- else startFaceSampling();
+ else{
+  startFaceSampling();
+  const live=startBrowserSpeech();
+  readyMessage.textContent=live?'Speak clearly — your answer is being transcribed live.':'Recording audio. Type your transcript in the box below after stopping.';
+ }
 });
 
 stopAnswer.addEventListener('click',async()=>{
  speaking=false;stopAnswer.disabled=true;recordingState.textContent='PROCESSING AUDIO';setBars(false);
+ const browserText=stopBrowserSpeech();
  stopFaceSampling();
  await stopAudioRecorder();
  latestAudioBlob=new Blob(audioChunks,{type:mediaRecorder?.mimeType||'audio/webm'});
@@ -276,15 +311,16 @@ stopAnswer.addEventListener('click',async()=>{
   if(parseFloat(facialPresence.value)>0)readyMessage.textContent+=' Face detected in '+(parseFloat(facialPresence.value)*100).toFixed(0)+'% of samples.';
 
   const serverTranscript=await transcribeAudio(latestAudioBlob);
-  if(serverTranscript){
-   hrAnswer.value=serverTranscript;liveCaption.textContent=serverTranscript;
-   const r=await fetch('/api/hr-evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript:serverTranscript})});
+  const transcript=(serverTranscript||browserText||'').trim();
+  if(transcript){
+   hrAnswer.value=transcript;liveCaption.textContent=transcript;
+   const r=await fetch('/api/hr-evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript:transcript})});
    if(r.ok){const d=await r.json();document.getElementById('relScore').textContent=Math.round(d.relevance);document.getElementById('structScore').textContent=Math.round(d.structure);document.getElementById('commScore').textContent=Math.round(d.communication);document.querySelectorAll('.ai-feedback div').forEach(x=>x.classList.add('scored'));}
-   readyMessage.textContent='Answer transcribed, audio sampled, and ready for final evaluation.';
+   readyMessage.textContent='Answer transcribed automatically, audio sampled, and ready for final evaluation.';
   }else{
    showAnswerBox();
    liveCaption.textContent='Audio recorded successfully. Type/paste the transcript below for content evaluation.';
-   readyMessage.textContent='Audio sampled successfully. Auto-transcription is unavailable, so type your spoken answer below.';
+   readyMessage.textContent='Audio sampled successfully. Live transcription needs Chrome/Edge — or type your spoken answer below.';
   }
   startAnswer.disabled=false;submitInterview.disabled=false;
  }catch(e){

@@ -103,7 +103,7 @@ MAX_RESUME_SIZE = 5 * 1024 * 1024  # 5 MB
 MAX_AUDIO_SIZE = 10 * 1024 * 1024  # 10 MB
 
 # --------------------------------------------------------------------------
-# Question banks ??? seeded once, drawn at random per interview attempt.
+# Question banks — seeded once, drawn at random per interview attempt.
 # --------------------------------------------------------------------------
 MCQ_BANK = [
     ("Which data structure follows LIFO?", "Queue", "Stack", "Array", "Linked List", "B"),
@@ -205,7 +205,7 @@ TECHNICAL_ROLE_BANKS = {
         ("A prospect says 'your price is too high'. How do you respond?",
          "You should not discount immediately. Acknowledge the concern, then explore what the prospect compares against and which features matter most. Reframe the price around return on investment, total cost of ownership and the cost of inaction, offer package options, and only consider a strategic discount once value is agreed."),
         ("What is the difference between a lead, a prospect and an opportunity?",
-         "A lead is an unqualified contact. A prospect has been qualified as a fit ??? they have a need, budget and decision authority. An opportunity is an actively engaged deal that is progressing through the pipeline with a defined next step and expected close date."),
+         "A lead is an unqualified contact. A prospect has been qualified as a fit — they have a need, budget and decision authority. An opportunity is an actively engaged deal that is progressing through the pipeline with a defined next step and expected close date."),
         ("Explain how you would forecast a sales pipeline for next quarter.",
          "I would export the CRM pipeline, weight each deal by its stage probability, and sum the expected revenue. I would also review deal velocity and aging, compare pipeline coverage against the quota target, update it weekly with the manager, and adjust for seasonality and expected churn."),
         ("Why do CAC and LTV matter, and what is a healthy relationship between them?",
@@ -231,13 +231,13 @@ DEMO_JOBS = [
      "Develop Python Flask applications and APIs. Work with SQL databases, REST APIs and Git in a small, fast-moving team.",
      "Python, Flask, SQL, REST API, Git"),
     ("Frontend Developer", "TechNova Solutions",
-     "Build responsive, accessible interfaces with React ??? component design, API integration and performance included.",
+     "Build responsive, accessible interfaces with React — component design, API integration and performance included.",
      "JavaScript, React, HTML, CSS, REST API, Git"),
     ("Data Analyst", "InsightWorks",
      "Turn raw data into decisions: clean datasets, build dashboards and present findings to stakeholders.",
      "SQL, Python, Pandas, NumPy, Excel, Statistics"),
     ("Machine Learning Engineer", "NeuroForge AI",
-     "Design and ship machine-learning models into production ??? NLP, model evaluation and deployment pipelines.",
+     "Design and ship machine-learning models into production — NLP, model evaluation and deployment pipelines.",
      "Python, Machine Learning, Deep Learning, NLP, Scikit-learn, TensorFlow"),
     ("Full Stack Developer", "CloudNest",
      "Ship features end to end across a Flask API, a React front end and a SQL data layer.",
@@ -247,13 +247,13 @@ DEMO_JOBS = [
 # Offline course library powering growth-plan recommendations after a failed
 # interview round. Focus maps to the round the course targets: mcq | technical | hr.
 COURSE_BANK = [
-    ("CS50x ??? Introduction to Computer Science", "Harvard University ?? edX",
+    ("CS50x — Introduction to Computer Science", "Harvard University · edX",
      "https://cs50.harvard.edu/x/", "mcq",
      "computer science programming algorithms c python"),
     ("Data Structures & Algorithms", "LeetCode Explore",
      "https://leetcode.com/explore/", "mcq",
      "data structures algorithms arrays linked lists stacks queues trees"),
-    ("SQLBolt ??? Learn SQL", "SQLBolt",
+    ("SQLBolt — Learn SQL", "SQLBolt",
      "https://sqlbolt.com/", "mcq",
      "sql databases queries select join"),
     ("Git & GitHub Fundamentals", "GitHub Skills",
@@ -262,7 +262,7 @@ COURSE_BANK = [
     ("Responsive Web Design & JavaScript", "freeCodeCamp",
      "https://www.freecodecamp.org/learn/", "mcq",
      "html css javascript web"),
-    ("Python for Everybody", "University of Michigan ?? Coursera",
+    ("Python for Everybody", "University of Michigan · Coursera",
      "https://www.coursera.org/specializations/python", "technical",
      "python programming fundamentals"),
     ("Pandas, NumPy & Data Science with Python", "Kaggle Learn",
@@ -277,7 +277,7 @@ COURSE_BANK = [
     ("React & Modern JavaScript", "freeCodeCamp",
      "https://www.freecodecamp.org/learn/", "technical",
      "javascript react frontend components"),
-    ("Improving Communication Skills", "University of Pennsylvania ?? Coursera",
+    ("Improving Communication Skills", "University of Pennsylvania · Coursera",
      "https://www.coursera.org/search?query=communication", "hr",
      "communication speaking clarity listening"),
     ("STAR Method & Behavioral Interview Prep", "Big Interview",
@@ -411,7 +411,7 @@ def init_db():
     _ensure_column("interviews", "status", "TEXT DEFAULT ''")
     _ensure_column("candidates", "resume", "TEXT DEFAULT ''")
 
-    # Seed question banks (idempotent ??? only missing questions are added, so
+    # Seed question banks (idempotent — only missing questions are added, so
     # existing databases get the expanded banks without duplicates).
     existing_qs = {row[0] for row in conn.execute("SELECT question FROM questions").fetchall()}
     for bank, category in ((MCQ_BANK, "it-fundamentals"), (APTITUDE_BANK, "general")):
@@ -590,7 +590,7 @@ def score_technical(candidate, model_answer):
     return score, feedback
 
 # --------------------------------------------------------------------------
-# Growth-plan engine ??? when a round is failed, suggest targeted courses so the
+# Growth-plan engine — when a round is failed, suggest targeted courses so the
 # candidate can prepare and retake the interview. Local library ranking by
 # default; when OPENAI_API_KEY is set, the model tailors a short coaching note.
 # --------------------------------------------------------------------------
@@ -599,9 +599,9 @@ def _course_tokens(text):
 
 ROUND_LABELS = {"mcq": "Aptitude", "technical": "Technical", "hr": "HR"}
 ROUND_REASONS = {
-    "mcq": "build up the core fundamentals behind it ??? logical reasoning plus the CS basics (data structures, algorithms, SQL, Git, web) that keep appearing in role tests.",
+    "mcq": "build up the core fundamentals behind it — logical reasoning plus the CS basics (data structures, algorithms, SQL, Git, web) that keep appearing in role tests.",
     "technical": "go deeper on the role's core concepts so your explanations carry precise terminology and examples.",
-    "hr": "structure your story better ??? clear communication and STAR-style (situation, action, result) answers.",
+    "hr": "structure your story better — clear communication and STAR-style (situation, action, result) answers.",
 }
 FOCUS_EXTRA_TERMS = {
     "mcq": "data structures algorithms sql git web html css javascript http computer science",
@@ -657,7 +657,7 @@ def recommend_courses(conn, job, scores):
         "provider": course["provider"],
         "url": course["url"],
         "focus": focus,
-        "reason": (f"You scored {scores.get(focus, 0):.0f}% in the {ROUND_LABELS[focus]} round ??? "
+        "reason": (f"You scored {scores.get(focus, 0):.0f}% in the {ROUND_LABELS[focus]} round — "
                     f"{ROUND_REASONS[focus]}"),
     } for focus, course in picked[:3]]
 
@@ -667,7 +667,7 @@ def ai_course_guidance(job_title, scores, recommendations):
         return ""
     try:
         catalog = "\n".join(
-            f"- {r['title']} ({r['provider']}) ??? {r['url']} ??? {r['reason']}" for r in recommendations)
+            f"- {r['title']} ({r['provider']}) — {r['url']} — {r['reason']}" for r in recommendations)
         client, model, _provider = _llm_client()
         response = client.chat.completions.create(
             model=model,
@@ -678,7 +678,7 @@ def ai_course_guidance(job_title, scores, recommendations):
                             "interview round. Reference the most relevant courses from the provided list by "
                             "name. No markdown formatting."},
                 {"role": "user",
-                 "content": (f"Role: {job_title}. Scores ??? MCQ {scores.get('mcq', 0):.0f}%, "
+                 "content": (f"Role: {job_title}. Scores — MCQ {scores.get('mcq', 0):.0f}%, "
                              f"Technical {scores.get('technical', 0):.0f}%, "
                              f"HR {scores.get('hr', 0):.0f}%. Available courses:\n{catalog}")},
             ],
@@ -691,7 +691,7 @@ def ai_course_guidance(job_title, scores, recommendations):
 
 # --------------------------------------------------------------------------
 # Gated, role-aware interview engine
-#   Round 1 Aptitude ??? (>=60%) ??? Round 2 Technical ??? Round 3 HR (pass/fail).
+#   Round 1 Aptitude → (>=60%) → Round 2 Technical → Round 3 HR (pass/fail).
 #   The aptitude round gates the way in; the technical round always advances
 #   to HR; the attempt passes when the HR round scores >= ROUND_PASS_MARK.
 #   Questions are chosen from curated pools matched to the detected job role;
@@ -701,19 +701,19 @@ LETTERS = "ABCD"
 ROUND_NAMES = {"aptitude": "Aptitude", "technical": "Technical", "hr": "HR"}
 
 CATEGORY_KEYWORDS = [
-    ("data", "IT", "IT ?? Data / AI / ML",
+    ("data", "IT", "IT · Data / AI / ML",
      ["data", "analyst", "analytics", "machine learning", "deep learning", " ml", " ai", "tensorflow", "pandas", "numpy", "statistics", "nlp"]),
-    ("software", "IT", "IT ?? Software / Web",
+    ("software", "IT", "IT · Software / Web",
      ["python", "flask", "django", "react", "javascript", "typescript", "html", "css", "frontend", "backend", "full stack", "full-stack", "web", "java", "software", "api", "git", "node", "angular", "developer", "programming"]),
-    ("infra", "IT", "IT ?? Infrastructure / Cloud",
+    ("infra", "IT", "IT · Infrastructure / Cloud",
      ["devops", "cloud", "aws", "azure", "docker", "kubernetes", "linux", "network", "sysadmin", "infrastructure", "ci/cd", "cicd"]),
-    ("sales", "Non-IT", "Non-IT ?? Sales / Marketing",
+    ("sales", "Non-IT", "Non-IT · Sales / Marketing",
      ["sales", "marketing", "business development", "account manager", "brand", "advertis", "seo", "content", "market", "crm", "revenue"]),
-    ("finance", "Non-IT", "Non-IT ?? Finance / Admin",
+    ("finance", "Non-IT", "Non-IT · Finance / Admin",
      ["finance", "accounting", "accountant", "audit", "payroll", "bookkeep", "tax", "invoice", "budget"]),
-    ("hr-admin", "Non-IT", "Non-IT ?? HR / Admin",
+    ("hr-admin", "Non-IT", "Non-IT · HR / Admin",
      ["human resource", "human resources", "recruit", "talent", "admin", "office"]),
-    ("support", "Non-IT", "Non-IT ?? Support / Operations",
+    ("support", "Non-IT", "Non-IT · Support / Operations",
      ["customer support", "customer service", "support", "operations", "logistics", "call center", "delivery", "retail"]),
 ]
 IT_HINT_WORDS = ["it ", "technology", "software", "developer", "engineer", "computer", "programming", "code", "web", "cloud", "tech"]
@@ -732,7 +732,7 @@ def job_category(job):
     if best[0] > 0:
         return {"slug": best[1], "domain": best[2], "label": best[3]}
     if any(w in text for w in IT_HINT_WORDS):
-        return {"slug": "software", "domain": "IT", "label": "IT ?? Software / Web"}
+        return {"slug": "software", "domain": "IT", "label": "IT · Software / Web"}
     return {"slug": "general", "domain": "Non-IT", "label": "General (Non-IT)"}
 
 
@@ -1235,8 +1235,8 @@ def emotion_readout(answer, facial_presence=0.0, facial_expressiveness=0.0):
       - camera engagement: face presence + expressiveness sampled by the
         browser's FaceDetector while the candidate speaks.
 
-    This deliberately measures tone and engagement signals only ??? never
-    personality, honesty, or identity ??? and every component is returned so
+    This deliberately measures tone and engagement signals only — never
+    personality, honesty, or identity — and every component is returned so
     the report can show exactly what was measured.
     """
     answer = (answer or "").strip()
@@ -1281,20 +1281,20 @@ def transcribe_audio():
     if not audio:
         return jsonify({"transcript": "", "error": "No audio supplied."}), 400
 
-    # Prefer NVIDIA NIM if configured, otherwise fall back to OpenAI
+    # Prefer NVIDIA NIM if configured, otherwise fall back to OpenAI.
+    # If neither server provider is configured, return immediately so the browser's
+    # built-in SpeechRecognition (Chrome/Edge) can provide the live transcript.
     nvidia_key = os.getenv("NVIDIA_NIM_API_KEY")
     openai_key = os.getenv("OPENAI_API_KEY")
+    nim_endpoint = os.getenv("NVIDIA_NIM_ENDPOINT")
+    if not (nvidia_key and nim_endpoint) and not openai_key:
+        return jsonify({"transcript": "", "configured": False, "provider": None})
 
     # Prepare file tuple for multipart upload
     file_tuple = (audio.filename, audio.stream, audio.mimetype or "audio/webm")
 
     # ---- NVIDIA NIM path ----
-    if nvidia_key:
-        # NVIDIA hosts Parakeet ASR on NVCF invocation endpoints (one URL per model).
-        nim_endpoint = os.getenv(
-            "NVIDIA_NIM_ENDPOINT",
-            "https://1598d209-5e27-4d3c-8079-4751568b1081.invocation.api.nvcf.nvidia.com/v1/audio/transcriptions",
-        )
+    if nvidia_key and nim_endpoint:
         try:
             import requests
             headers = {"Authorization": f"Bearer {nvidia_key}"}
@@ -1443,12 +1443,12 @@ def submit_aptitude(job_id):
     candidate = conn.execute("SELECT * FROM candidates WHERE user_id=?", (session["user_id"],)).fetchone()
     attempt = _current_attempt(conn, candidate["id"], job_id, "aptitude")
     if not attempt:
-        conn.close(); flash("That round is no longer active ??? restart the interview.")
+        conn.close(); flash("That round is no longer active — restart the interview.")
         return redirect(url_for("interview", job_id=job_id))
     rows = conn.execute("SELECT * FROM attempt_questions WHERE attempt_id=? AND round='aptitude' ORDER BY seq",
                         (attempt["id"],)).fetchall()
     if not rows:
-        conn.close(); flash("Round questions expired ??? restart the interview.")
+        conn.close(); flash("Round questions expired — restart the interview.")
         return redirect(url_for("interview", job_id=job_id))
     correct = sum(1 for q in rows if request.form.get(f"q{q['seq']}") == q["answer"])
     aptitude = round(correct / len(rows) * 100, 2)
@@ -1464,7 +1464,7 @@ def submit_aptitude(job_id):
         target = url_for("interview", job_id=job_id)
     else:
         conn.execute("UPDATE interviews SET aptitude_score=?, stage='done', status='failed' WHERE id=?", (aptitude, attempt["id"]))
-        flash(f"Aptitude round scored {aptitude:.0f}% ??? you need {int(ROUND_PASS_MARK)}% to advance. Review your growth plan and retake.")
+        flash(f"Aptitude round scored {aptitude:.0f}% — you need {int(ROUND_PASS_MARK)}% to advance. Review your growth plan and retake.")
         target = url_for("attempt_report", attempt_id=attempt["id"])
     conn.commit(); conn.close()
     return redirect(target)
@@ -1477,7 +1477,7 @@ def submit_technical(job_id):
     candidate = conn.execute("SELECT * FROM candidates WHERE user_id=?", (session["user_id"],)).fetchone()
     attempt = _current_attempt(conn, candidate["id"], job_id, "technical")
     if not attempt:
-        conn.close(); flash("That round is no longer active ??? restart the interview.")
+        conn.close(); flash("That round is no longer active — restart the interview.")
         return redirect(url_for("interview", job_id=job_id))
     q = conn.execute("SELECT * FROM attempt_questions WHERE attempt_id=? AND round='technical' LIMIT 1",
                      (attempt["id"],)).fetchone()
@@ -1491,7 +1491,7 @@ def submit_technical(job_id):
     # The technical round no longer gates progression: candidates always
     # advance to the HR round, regardless of the technical score.
     conn.execute("UPDATE interviews SET technical_score=?, stage='hr' WHERE id=?", (technical, attempt["id"]))
-    flash(f"Round 2 complete ??? you scored {technical:.0f}%. Round 3 (HR) is now unlocked.")
+    flash(f"Round 2 complete — you scored {technical:.0f}%. Round 3 (HR) is now unlocked.")
     conn.commit(); conn.close()
     return redirect(url_for("interview", job_id=job_id))
 
@@ -1503,7 +1503,7 @@ def submit_hr(job_id):
     candidate = conn.execute("SELECT * FROM candidates WHERE user_id=?", (session["user_id"],)).fetchone()
     attempt = _current_attempt(conn, candidate["id"], job_id, "hr")
     if not attempt:
-        conn.close(); flash("That round is no longer active ??? restart the interview.")
+        conn.close(); flash("That round is no longer active — restart the interview.")
         return redirect(url_for("interview", job_id=job_id))
     job = conn.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
     q = conn.execute("SELECT * FROM attempt_questions WHERE attempt_id=? AND round='hr' LIMIT 1",
@@ -1542,12 +1542,12 @@ def submit_hr(job_id):
         conn.execute("UPDATE interviews SET hr_score=?, final_score=?, audio_score=?, audio_duration=?, audio_rms=?, audio_silence=?, audio_path=?, emotion_score=?, emotion_tone=?, facial_presence=?, facial_expressiveness=?, stage='done', status='passed' WHERE id=?",
                      (hr, final, audio_score, audio_duration, audio_rms, audio_silence, audio_path,
                       emotion["score"], emotion["tone"], facial_presence, facial_expressiveness, attempt["id"]))
-        flash(f"Congratulations ??? all three rounds cleared ({final:.1f}% average).")
+        flash(f"Congratulations — all three rounds cleared ({final:.1f}% average).")
     else:
         conn.execute("UPDATE interviews SET hr_score=?, final_score=?, audio_score=?, audio_duration=?, audio_rms=?, audio_silence=?, audio_path=?, emotion_score=?, emotion_tone=?, facial_presence=?, facial_expressiveness=?, stage='done', status='failed' WHERE id=?",
                      (hr, final, audio_score, audio_duration, audio_rms, audio_silence, audio_path,
                       emotion["score"], emotion["tone"], facial_presence, facial_expressiveness, attempt["id"]))
-        flash(f"HR round scored {hr:.0f}% ??? you need {int(ROUND_PASS_MARK)}% to pass. Review your growth plan and retake.")
+        flash(f"HR round scored {hr:.0f}% — you need {int(ROUND_PASS_MARK)}% to pass. Review your growth plan and retake.")
     conn.commit(); conn.close()
     return redirect(url_for("attempt_report", attempt_id=attempt["id"]))
 
