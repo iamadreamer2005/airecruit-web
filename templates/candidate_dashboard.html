@@ -1,0 +1,95 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head reveal">
+<div><h1>Candidate Dashboard</h1><p>Welcome back, {{current_user}} ??? here's your hiring status.</p></div>
+<span class="chip violet pulse">CANDIDATE</span>
+</div>
+
+<div class="row g-4 mb-4">
+<div class="col-md-4">
+<div class="glass-card stat-card hover-glow reveal">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg></div>
+<div><div class="stat-value"><b data-count="{{ applications|length }}">0</b></div><div class="stat-label">My Applications</div></div>
+</div></div>
+<div class="col-md-4">
+<div class="glass-card stat-card hover-glow reveal" style="transition-delay:.08s">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5V8.5a1.5 1.5 0 0 0-1.5-1.5h-3.9a1.5 1.5 0 0 1-1.06-.44l-1.08-1.08a1.5 1.5 0 0 0-1.06-.44H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19h8"/><path d="M16 17l2 2 4-4"/></svg></div>
+<div><div class="stat-value"><b data-count="{{ jobs|length }}">0</b></div><div class="stat-label">Open Positions</div></div>
+</div></div>
+<div class="col-md-4">
+<div class="glass-card stat-card hover-glow reveal" style="transition-delay:.16s">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+<div><div class="stat-value">{% if candidate.resume %}<span class="gradient-text" style="font-size:1.1rem">Parsed</span>{% else %}<span style="font-size:1.1rem">???</span>{% endif %}</div><div class="stat-label">Resume Status</div></div>
+</div></div>
+</div>
+
+<div class="row g-4">
+<div class="col-lg-5">
+<div class="glass-card panel mb-4 reveal">
+<div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+<form method="post" action="/profile">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Skills</label><textarea class="modern-input mb-3" name="skills" rows="2" placeholder="Python, Flask, SQL...">{{candidate.skills or ""}}</textarea>
+<label>Education</label><input class="modern-input mb-3" name="education" value="{{candidate.education or ""}}" placeholder="B.E. Computer Science">
+<label>Experience</label><input class="modern-input mb-4" name="experience" value="{{candidate.experience or ""}}" placeholder="2 years">
+<button class="primary-btn w-100" type="submit">Save Profile</button>
+</form>
+</div>
+
+<div class="glass-card panel reveal" style="transition-delay:.08s">
+<div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Resume Parser</div>
+<p class="small-muted" style="margin-bottom:16px">Upload a PDF or TXT ??? the AI extracts your skills, education and experience.</p>
+<form method="post" action="/resume" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="dropzone" for="resumeInput">
+<span class="dropzone-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg></span>
+<b>{% if candidate.resume %}Replace {{ candidate.resume }}{% else %}Click to choose your resume{% endif %}</b>
+<span>PDF or TXT ?? parsed instantly</span>
+</label>
+<input id="resumeInput" class="form-control mt-3" type="file" name="resume" accept=".pdf,.txt" required>
+<button class="primary-btn w-100 mt-3" type="submit">Upload & Parse</button>
+</form>
+{% if candidate.resume %}<p class="mt-3 mb-0 small-muted">Current file: <b style="color:#c4b5fd">{{candidate.resume}}</b></p>{% endif %}
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="glass-card panel mb-4 reveal" style="transition-delay:.08s">
+<div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5V8.5a1.5 1.5 0 0 0-1.5-1.5h-3.9a1.5 1.5 0 0 1-1.06-.44l-1.08-1.08a1.5 1.5 0 0 0-1.06-.44H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19h8"/><path d="M16 17l2 2 4-4"/></svg>Available Jobs</div>
+{% for job in jobs %}
+<div class="glass-card job-card hover-glow">
+<div class="job-head">
+<div><h4>{{job.title}}</h4><div class="job-company"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M10 9h4M10 13h4M10 17h4"/></svg>{{job.company}}</div></div>
+<span class="chip cyan">AI SCORED</span>
+</div>
+<p class="job-desc">{{job.description}}</p>
+<div class="job-skills">{% for s in job.skills.split(',') %}<span class="chip violet">{{ s.strip() }}</span>{% endfor %}</div>
+<div class="job-actions">
+<a class="primary-btn" href="/apply/{{job.id}}">Apply & Calculate Match</a>
+<a class="ghost-btn" href="/interview/{{job.id}}">Take Interview <span>???</span></a>
+</div>
+</div>
+{% else %}<p class="muted">No jobs available right now. Check back soon.</p>{% endfor %}
+</div>
+
+<div class="glass-card panel reveal" style="transition-delay:.16s">
+<div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg>My Applications</div>
+<table class="tbl">
+<thead><tr><th>Position</th><th>AI Match</th><th>Report</th></tr></thead>
+<tbody>
+{% for a in applications %}
+<tr>
+<td><b>{{a.title}}</b><br><small class="small-muted">{{a.company}}</small></td>
+<td>{% if a.match_score >= 70 %}<span class="match-badge good">{{a.match_score}}%</span>
+{% elif a.match_score >= 45 %}<span class="match-badge mid">{{a.match_score}}%</span>
+{% else %}<span class="match-badge low">{{a.match_score}}%</span>{% endif %}</td>
+<td><a class="ghost-btn" style="padding:8px 13px;font-size:.76rem" href="/report/{{a.job_id}}">View Report</a></td>
+</tr>
+{% else %}
+<tr><td colspan="3" class="muted">No applications yet ??? apply to a job above.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+{% endblock %}

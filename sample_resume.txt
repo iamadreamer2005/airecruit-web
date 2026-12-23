@@ -1,0 +1,5 @@
+POORNESH G
+B.E Computer Science
+Skills: Python, Flask, SQL, HTML, CSS, JavaScript, Git, Machine Learning
+Experience: 1 year of project experience
+Projects: AIRecruit and Smart Farming Assistant

@@ -1,0 +1,81 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head reveal">
+<div><h1>Recruiter Dashboard</h1><p>Post roles and review AI-ranked candidates.</p></div>
+<span class="chip cyan pulse">RECRUITER</span>
+</div>
+
+<div class="row g-4 mb-4">
+<div class="col-md-4">
+<div class="glass-card stat-card hover-glow reveal">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5V8.5a1.5 1.5 0 0 0-1.5-1.5h-3.9a1.5 1.5 0 0 1-1.06-.44l-1.08-1.08a1.5 1.5 0 0 0-1.06-.44H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19h8"/><path d="M16 17l2 2 4-4"/></svg></div>
+<div><div class="stat-value"><b data-count="{{ jobs|length }}">0</b></div><div class="stat-label">Active Jobs</div></div>
+</div></div>
+<div class="col-md-4">
+<div class="glass-card stat-card hover-glow reveal" style="transition-delay:.08s">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+<div><div class="stat-value"><b data-count="{{ applicants|length }}">0</b></div><div class="stat-label">Total Applicants</div></div>
+</div></div>
+<div class="col-md-4">
+<div class="glass-card stat-card hover-glow reveal" style="transition-delay:.16s">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+<div><div class="stat-value">{% if applicants %}<b data-count="{{ (applicants|first).match_score|round(0)|int }}">0</b><span style="font-size:1rem">%</span>{% else %}<span style="font-size:1.1rem">???</span>{% endif %}</div><div class="stat-label">Top Match Score</div></div>
+</div></div>
+</div>
+
+<div class="row g-4">
+<div class="col-lg-5">
+<div class="glass-card panel reveal">
+<div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Post a New Job</div>
+<form method="post" action="/job/new">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Job title</label><input class="modern-input mb-3" name="title" placeholder="Senior Python Developer" required>
+<label>Company</label><input class="modern-input mb-3" name="company" placeholder="Acme Corp" required>
+<label>Required skills</label><input class="modern-input mb-3" name="skills" placeholder="Python, SQL, Flask, REST API" required>
+<label>Description</label><textarea class="modern-input mb-4" name="description" rows="5" placeholder="Describe the role, responsibilities and requirements..." required></textarea>
+<button class="primary-btn w-100 magnetic" type="submit">Publish Job <span>???</span></button>
+</form>
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="glass-card panel reveal" style="transition-delay:.08s">
+<div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5V8.5a1.5 1.5 0 0 0-1.5-1.5h-3.9a1.5 1.5 0 0 1-1.06-.44l-1.08-1.08a1.5 1.5 0 0 0-1.06-.44H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19h8"/><path d="M16 17l2 2 4-4"/></svg>My Jobs</div>
+{% for j in jobs %}
+<div class="glass-card job-card hover-glow" style="padding:18px 20px;margin-bottom:12px">
+<div class="job-head">
+<div><h4 style="font-size:.98rem">{{j.title}}</h4><div class="job-company" style="font-size:.75rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M10 9h4M10 13h4M10 17h4"/></svg>{{j.company}}</div></div>
+<span class="chip violet">OPEN</span>
+</div>
+<div class="job-skills" style="margin-top:12px;margin-bottom:0">{% for s in j.skills.split(',') %}<span class="chip">{{ s.strip() }}</span>{% endfor %}</div>
+</div>
+{% else %}<p class="muted">No jobs posted yet ??? publish your first role.</p>{% endfor %}
+</div>
+</div>
+</div>
+
+<div class="glass-card panel mt-4 reveal">
+<div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gradStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Applicants ranked by AI Match</div>
+<table class="tbl">
+<thead><tr><th>Rank</th><th>Candidate</th><th>Position</th><th>Skills</th><th>AI Match</th><th>Emotional Context</th></tr></thead>
+<tbody>
+{% for a in applicants %}
+<tr>
+<td>{% if loop.index == 1 %}<span class="rank-medal gold">1</span>
+{% elif loop.index == 2 %}<span class="rank-medal silver">2</span>
+{% elif loop.index == 3 %}<span class="rank-medal bronze">3</span>
+{% else %}<span class="rank-medal">{{loop.index}}</span>{% endif %}</td>
+<td><b>{{a.name}}</b><br><small class="small-muted">{{a.email}}</small></td>
+<td><span class="chip cyan">{{a.title}}</span></td>
+<td>{{a.skills|truncate(42)}}</td>
+<td><div class="mini-ring" data-ring="{{ a.match_score|round(1) }}">
+<svg viewBox="0 0 48 48"><circle class="ring-bg" cx="24" cy="24" r="22"></circle><circle class="ring-fg" cx="24" cy="24" r="22"></circle></svg>
+<b data-count="{{ a.match_score|round(0)|int }}">0</b></div></td>
+<td>{% if a.emotion_tone %}<span class="chip violet" title="Latest finished attempt ?? {{ a.emotion_score|round(1) }}%">{{ a.emotion_tone|title }}</span>{% else %}<span class="chip">Not analyzed</span>{% endif %}</td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="muted">No applicants yet ??? applications appear here as candidates apply.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

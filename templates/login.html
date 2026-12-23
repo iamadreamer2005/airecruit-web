@@ -1,0 +1,103 @@
+{% extends "base.html" %}{% block content %}
+<div class="glass-card auth-wrap reveal">
+<div class="auth-brand">
+<span class="eyebrow">WELCOME BACK</span>
+<h2>Continue your<br><span class="gradient-text">hiring journey</span></h2>
+<p>Sign in to access AI-powered job matching, automated interviews and candidate analytics.</p>
+<ul class="auth-features">
+<li><span>???</span>Resume parsing & AI match scoring</li>
+<li><span>???</span>3-level automated interview</li>
+<li><span>???</span>Clear pass/fail marks on every round</li>
+</ul>
+</div>
+<div class="auth-form">
+<h3>Sign in</h3>
+<p class="sub">Access your dashboard to continue.</p>
+<form method="post" novalidate>
+{% if csrf_token is defined %}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% endif %}
+
+<div class="form-group mb-3">
+<label for="email" class="form-label">Email address</label>
+<input class="modern-input" id="email" name="email" type="email" placeholder="Email address" required autocomplete="email">
+<div class="form-error" id="emailError"></div>
+</div>
+
+<div class="form-group mb-4">
+<label for="password" class="form-label">Password</label>
+<div class="password-wrapper">
+<input class="modern-input" id="password" name="password" type="password" placeholder="Password" required autocomplete="current-password">
+<button type="button" class="password-toggle" aria-label="Toggle password visibility" tabindex="-1">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+<div class="form-error" id="passwordError"></div>
+</div>
+
+<button class="primary-btn w-100 magnetic" type="submit">Sign In <span>???</span></button>
+</form>
+<p class="auth-alt">New to AIRecruit? <a href="/register">Create an account</a></p>
+</div>
+</div>
+
+<script>
+(function(){
+const password = document.getElementById('password');
+const toggle = document.querySelector('.password-toggle');
+
+toggle.addEventListener('click', function(){
+const type = password.type === 'password' ? 'text' : 'password';
+password.type = type;
+toggle.innerHTML = type === 'password' 
+? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 0 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72 1.76a3.5 3.5 0 0 1 4.95 4.95M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+});
+
+// Client-side validation
+const form = document.querySelector('form');
+form.addEventListener('submit', function(e){
+let valid = true;
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+
+function showError(input, message){
+const errorEl = document.getElementById(input.id + 'Error');
+if(errorEl){
+errorEl.textContent = message;
+input.classList.add('error');
+}
+}
+
+function clearError(input){
+const errorEl = document.getElementById(input.id + 'Error');
+if(errorEl){
+errorEl.textContent = '';
+input.classList.remove('error');
+}
+}
+
+if(!email.value.trim()){
+showError(email, 'Email is required');
+valid = false;
+}else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
+showError(email, 'Please enter a valid email address');
+valid = false;
+}else{
+clearError(email);
+}
+
+if(!password.value){
+showError(password, 'Password is required');
+valid = false;
+}else{
+clearError(password);
+}
+
+if(!valid){
+e.preventDefault();
+}
+});
+})();
+</script>
+{% endblock %}

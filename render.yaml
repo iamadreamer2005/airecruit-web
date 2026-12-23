@@ -1,0 +1,28 @@
+# Render Blueprint (optional) ??? alternatively create a Web Service in the Render
+# dashboard and set Root Directory = AIRecruit_Phase2_FINAL_VSCode.
+services:
+  - type: web
+    name: airecruit
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -c gunicorn.conf.py app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "0"
+      # Free plan has an ephemeral filesystem: DB and uploads live in /tmp and
+      # are reset on restart/redeploy (fine for an examiner demo).
+      - key: DATABASE_URL
+        value: /tmp/airecruit.db
+      - key: UPLOAD_DIR
+        value: /tmp/airecruit_uploads
+      - key: GUNICORN_WORKERS
+        value: "2"
+      # Optional AI features ??? add these in Render Dashboard > Environment
+      # (never commit real keys to git):
+      # OPENAI_API_KEY=sk-...       # AI question generation, LLM HR judge, transcription, growth plans
+      # NVIDIA_NIM_API_KEY=nvapi-... # Speech-to-text transcription (used before OpenAI when both are set)

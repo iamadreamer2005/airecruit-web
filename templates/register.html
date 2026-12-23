@@ -1,0 +1,205 @@
+{% extends "base.html" %}{% block content %}
+<div class="glass-card auth-wrap reveal">
+<div class="auth-brand">
+<span class="eyebrow">JOIN AIRECRUIT</span>
+<h2>Build your<br><span class="gradient-text">AI hiring pipeline</span></h2>
+<p>Create a candidate or recruiter account and experience the full intelligent hiring loop.</p>
+<ul class="auth-features">
+<li><span>???</span>Candidates: get ranked against matching roles</li>
+<li><span>???</span>Recruiters: post jobs & see AI-ranked applicants</li>
+<li><span>???</span>Free, local and private by design</li>
+</ul>
+</div>
+<div class="auth-form">
+<h3>Create account</h3>
+<p class="sub">Takes less than a minute.</p>
+<form method="post" novalidate>
+{% if csrf_token is defined %}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% endif %}
+
+<div class="form-group mb-3">
+<label for="name" class="form-label">Full name</label>
+<input class="modern-input" id="name" name="name" placeholder="Full name" required autocomplete="name">
+<div class="form-error" id="nameError"></div>
+</div>
+
+<div class="form-group mb-3">
+<label for="email" class="form-label">Email address</label>
+<input class="modern-input" id="email" name="email" type="email" placeholder="Email address" required autocomplete="email">
+<div class="form-error" id="emailError"></div>
+</div>
+
+<div class="form-group mb-3">
+<label for="password" class="form-label">Password</label>
+<div class="password-wrapper">
+<input class="modern-input" id="password" name="password" type="password" placeholder="Password" required autocomplete="new-password">
+<button type="button" class="password-toggle" aria-label="Toggle password visibility" tabindex="-1">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+<div class="password-strength">
+<div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+<div class="strength-text" id="strengthText"></div>
+</div>
+<div class="form-error" id="passwordError"></div>
+</div>
+
+<div class="form-group mb-3">
+<label for="confirm_password" class="form-label">Confirm password</label>
+<input class="modern-input" id="confirm_password" name="confirm_password" type="password" placeholder="Confirm password" required autocomplete="new-password">
+<div class="form-error" id="confirmPasswordError"></div>
+</div>
+
+<div class="form-group mb-4">
+<label for="role" class="form-label">I am a</label>
+<select class="form-select" id="role" name="role">
+<option value="candidate">Candidate ??? I'm looking for a job</option>
+<option value="recruiter">Recruiter ??? I'm hiring talent</option>
+</select>
+<div class="form-error" id="roleError"></div>
+</div>
+
+<button class="primary-btn w-100 magnetic" type="submit">Create Account <span>???</span></button>
+</form>
+<p class="auth-alt">Already have an account? <a href="/login">Sign in</a></p>
+</div>
+</div>
+
+<script>
+(function(){
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirm_password');
+const strengthFill = document.getElementById('strengthFill');
+const strengthText = document.getElementById('strengthText');
+const toggle = document.querySelector('.password-toggle');
+
+function calculateStrength(pwd){
+let score = 0;
+if(pwd.length >= 8) score += 25;
+if(pwd.length >= 12) score += 15;
+if(/[a-z]/.test(pwd)) score += 15;
+if(/[A-Z]/.test(pwd)) score += 15;
+if(/[0-9]/.test(pwd)) score += 15;
+if(/[^a-zA-Z0-9]/.test(pwd)) score += 15;
+return Math.min(100, score);
+}
+
+function updateStrength(){
+const pwd = password.value;
+const score = calculateStrength(pwd);
+strengthFill.style.width = score + '%';
+if(score < 30){
+strengthFill.style.background = 'var(--red)';
+strengthText.textContent = 'Weak ??? add length, uppercase, numbers, symbols';
+strengthText.style.color = 'var(--red)';
+}else if(score < 60){
+strengthFill.style.background = 'var(--amber)';
+strengthText.textContent = 'Fair ??? could be stronger';
+strengthText.style.color = 'var(--amber)';
+}else if(score < 85){
+strengthFill.style.background = 'var(--green)';
+strengthText.textContent = 'Good';
+strengthText.style.color = 'var(--green)';
+}else{
+strengthFill.style.background = 'var(--green)';
+strengthText.textContent = 'Strong';
+strengthText.style.color = 'var(--green)';
+}
+}
+
+password.addEventListener('input', updateStrength);
+
+confirmPassword.addEventListener('input', function(){
+if(confirmPassword.value && password.value !== confirmPassword.value){
+confirmPassword.setCustomValidity('Passwords do not match');
+}else{
+confirmPassword.setCustomValidity('');
+}
+});
+
+toggle.addEventListener('click', function(){
+const type = password.type === 'password' ? 'text' : 'password';
+password.type = type;
+toggle.innerHTML = type === 'password' 
+? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 0 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72 1.76a3.5 3.5 0 0 1 4.95 4.95M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+});
+
+// Client-side validation
+const form = document.querySelector('form');
+form.addEventListener('submit', function(e){
+let valid = true;
+const name = document.getElementById('name');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirm_password');
+const role = document.getElementById('role');
+
+function showError(input, message){
+const errorEl = document.getElementById(input.id + 'Error');
+if(errorEl){
+errorEl.textContent = message;
+input.classList.add('error');
+}
+}
+
+function clearError(input){
+const errorEl = document.getElementById(input.id + 'Error');
+if(errorEl){
+errorEl.textContent = '';
+input.classList.remove('error');
+}
+}
+
+if(!name.value.trim()){
+showError(name, 'Full name is required');
+valid = false;
+}else{
+clearError(name);
+}
+
+if(!email.value.trim()){
+showError(email, 'Email is required');
+valid = false;
+}else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
+showError(email, 'Please enter a valid email address');
+valid = false;
+}else{
+clearError(email);
+}
+
+if(!password.value){
+showError(password, 'Password is required');
+valid = false;
+}else if(password.value.length < 8){
+showError(password, 'Password must be at least 8 characters');
+valid = false;
+}else{
+clearError(password);
+}
+
+if(!confirmPassword.value){
+showError(confirmPassword, 'Please confirm your password');
+valid = false;
+}else if(password.value !== confirmPassword.value){
+showError(confirmPassword, 'Passwords do not match');
+valid = false;
+}else{
+clearError(confirmPassword);
+}
+
+if(!role.value){
+showError(role, 'Please select a role');
+valid = false;
+}else{
+clearError(role);
+}
+
+if(!valid){
+e.preventDefault();
+}
+});
+})();
+</script>
+{% endblock %}
