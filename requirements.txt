@@ -9,3 +9,4 @@ Flask-WTF==1.2.2           # CSRF protection
 Flask-Limiter==3.8.0       # Rate limiting
 requests==2.32.3           # HTTP client for NVIDIA NIM transcription
 python-dotenv==1.0.1       # Load .env file into environment
+gunicorn>=22.0             # Production WSGI server
