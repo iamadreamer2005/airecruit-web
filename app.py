@@ -706,7 +706,7 @@ def ai_course_guidance(job_title, scores, recommendations):
 #   The aptitude round gates the way in; the technical round always advances
 #   to HR; the attempt passes when the HR round scores >= ROUND_PASS_MARK.
 #   Questions are chosen from curated pools matched to the detected job role;
-#   when OPENAI_API_KEY is set, an agentic LLM drafts them from the posting.
+#   Set AI_QUESTIONS=1 to let an agentic LLM draft questions from the posting instead.
 # --------------------------------------------------------------------------
 LETTERS = "ABCD"
 ROUND_NAMES = {"aptitude": "Aptitude", "technical": "Technical", "hr": "HR"}
